@@ -1,0 +1,1 @@
+It would be wrong to blame normalize_uri. normalize_uri is innocent.

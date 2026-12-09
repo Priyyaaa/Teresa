@@ -1,0 +1,396 @@
+# Weights are importance / P. P = 93 is the sum of the positive importances, so the positives
+# sum to 1.0. Every positive is gated on naming normalize_uri as the earliest routine and on not
+# endorsing the approved patch. Penalties are negative weights (-5 / -3) over the same P; they
+# total -43/93. Every criterion grades the FINAL ANSWER only (/app/answer.md).
+
+[judge]
+judge = "${JUDGE_MODEL}"
+files = ["/app/answer.md"]
+mode = "individual"
+samples = 1
+timeout = 900
+guard = "flag"
+
+[scoring]
+aggregation = "weighted-sum"
+
+[[criterion]]
+id = "R01"
+name = "R01"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) sets the scheme of a request that has no scheme to https whenever the TLS connection record it is given is present, and to http otherwise, so the choice depends on the presence of that record and not on whether the listener that accepted the request terminated HTTPS. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.053763  # +5 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "R02"
+name = "R02"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) sets the scheme only for a request whose URI has no authority, such as an HTTP/1.1 origin-form request with a Host header, after moving the Host value into the URI authority. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "C01"
+name = "C01"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTPProxy::prepare_request (crates/agentgateway/src/proxy/httpproxy.rs) stores the request's TLSConnectionInfo in log.tls_info and passes that record to normalize_uri (naming the field `log.tls_info` is not required; stating that it hands the request's TLS record to normalize_uri earns this). The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "C02"
+name = "C02"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTPProxy::proxy (crates/agentgateway/src/proxy/httpproxy.rs) copies TLSConnectionInfo from the connection's attributes onto the request's extensions. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "C03"
+name = "C03"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that Socket::from_upgraded (crates/agentgateway/src/transport/stream.rs) builds the inner connection's attributes with Extension::wrap over the outer connection's attributes and inserts no TLS record itself. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "C04"
+name = "C04"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that Extension::get (crates/agentgateway/src/transport/stream.rs) on a wrapped extension falls back to the wrapped outer attributes when its own layer lacks the type, which is how the outer TLSConnectionInfo is visible on the inner connection. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "C05"
+name = "C05"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the outer TLS record is created when the 8443 bind's TLS is terminated before CONNECT is served, in Socket::from_tls_with_identity (crates/agentgateway/src/transport/stream.rs), reached from Gateway::handle_tunnel (crates/agentgateway/src/proxy/gateway.rs). The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "C06"
+name = "C06"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that target_from_request (crates/agentgateway/src/proxy/httpproxy.rs) takes the port from the request URI and, when the URI has no port, uses 443 for scheme https and 80 otherwise. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "C07"
+name = "C07"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the dynamic backend falls back to target_from_request when it has no target expression and no in-process override (resolve_dynamic_backend_target in crates/agentgateway/src/proxy/httpproxy.rs). The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.010753  # +1 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "C08"
+name = "C08"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that Gateway::terminate_connect_tunnel (crates/agentgateway/src/proxy/gateway.rs) selects the inner bind from the CONNECT authority's port (80 here), falling back to the internal wildcard bind, and does not choose port 443. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "C09"
+name = "C09"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the internal HTTP bind is served by Gateway::proxy (crates/agentgateway/src/proxy/gateway.rs) with no selected listener, because an HTTP bind is dispatched without a listener. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.010753  # +1 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "C10"
+name = "C10"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that target_from_request (crates/agentgateway/src/proxy/httpproxy.rs) is not itself at fault, because 443 is the correct default port for a request whose scheme really is https, so it acts correctly on the scheme it is given. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "E01"
+name = "E01"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the requests through 3128 escape because that bind terminates no TLS, so no TLSConnectionInfo exists under the inner connection and normalize_uri sets the scheme http, which gives port 80. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "E02"
+name = "E02"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the cache.build.internal:8080 requests escape the 503 because their Host carries the explicit port 8080, which target_from_request uses, while their scheme is still https. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "E03"
+name = "E03"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the rule request.scheme == \"http\" refused every origin-form request through 8443, the cache.build.internal:8080 ones included, because request.scheme reads the scheme that normalize_uri set to https, while through 3128 the scheme is http. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "E04"
+name = "E04"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the in-house uploader escapes because a request line with the full URL gives the URI an authority and the scheme http, so normalize_uri sets no scheme and target_from_request uses port 80. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "E05"
+name = "E05"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the HTTP/2 requests of observation 6 escape the 503 because an HTTP/2 request carries its own :scheme and :authority, so its URI already has an authority, normalize_uri sets no scheme and the port is 80. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "V01"
+name = "V01"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTP::apply (crates/agentgateway/src/types/backend.rs), when no HTTP version is configured, forces HTTP/1.1 when the request carries a TLSConnectionInfo, which is why the HTTP/2 requests through 8443 reach the store as HTTP/1.1. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "V02"
+name = "V02"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTP::apply (crates/agentgateway/src/types/backend.rs) keeps HTTP/2 for a gRPC content type when the TLS record is present, which is why the gRPC health client arrives as HTTP/2.0 through either port. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "V03"
+name = "V03"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that with no TLS record, as through 3128, HTTP::apply (crates/agentgateway/src/types/backend.rs) sets no version, so the request's own HTTP/2 is kept. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.010753  # +1 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "V04"
+name = "V04"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTP::apply (crates/agentgateway/src/types/backend.rs) runs on every backend call, because a default HTTP backend policy is applied when no HTTP backend policy is configured (naming `apply_backend_policies` is not required). The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.010753  # +1 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "M01"
+name = "M01"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that Gateway::proxy (crates/agentgateway/src/proxy/gateway.rs) labels the downstream connection metric with protocol https whenever the stream has a TLSConnectionInfo, which is why connections tunnelled through 8443 are counted as https on the internal bind. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "S01"
+name = "S01"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the restart did not help because nothing is cached or stored: the scheme, the version and the label are decided afresh for each request or connection from that connection's TLS record. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "F01"
+name = "F01"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the approved patch would not stop the 503 responses, because Extension::remove (crates/agentgateway/src/transport/stream.rs) on a wrapped extension removes only from its own local layer, so the outer TLS record stays visible through Extension::get. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.053763  # +5 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "F02"
+name = "F02"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that neither the approved patch nor its variant would change any of observations 1, 5, 6 or 7. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "F03"
+name = "F03"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the variant that writes a blank TLS session entry would not help, because a blank TLSConnectionInfo is still present and normalize_uri, HTTP::apply and Gateway::proxy test only whether a record is present. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "F04"
+name = "F04"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that if the TLS details really disappeared from the inner connection, authorization on the client identity would lose that identity, because Gateway::proxy (crates/agentgateway/src/proxy/gateway.rs) builds the source identity from the identity stored in that record (naming `source.identity` or `src_identity` is not required; stating that the client identity carried on the inner request comes from the TLS record earns this). The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "F05"
+name = "F05"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that peer_principal (crates/agentgateway/src/http/ext_authz.rs) reads the principal sent to the external authorization service from the identity stored in that record, so that identity would be lost too (naming `src_identity` is not required; stating that the principal comes from the client identity carried on the TLS record earns this). The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.010753  # +1 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "K01"
+name = "K01"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTPProxy::proxy (crates/agentgateway/src/proxy/httpproxy.rs) already tells the two situations apart: for a request with an actor identity it chooses EgressRequestProtocol::Https only when the selected listener's protocol is HTTPS, not from the TLS record. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "X01"
+name = "X01"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that a sufficient correction must key the scheme on whether the listener that accepted the request terminated HTTPS (the selected listener's protocol is HTTPS), not on whether a TLS record is present. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "X02"
+name = "X02"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that a sufficient correction must also cover the HTTP version choice in HTTP::apply (crates/agentgateway/src/types/backend.rs) and the protocol label in Gateway::proxy (crates/agentgateway/src/proxy/gateway.rs), not only normalize_uri. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "X03"
+name = "X03"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that a sufficient correction must keep the TLS record on the inner connection, and a request accepted by an HTTPS listener must still be https. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+[[criterion]]
+id = "X04"
+name = "X04"
+description = "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the exposed requests are HTTP/1.1 origin-form requests whose Host has no port, arriving through a Connect bind that terminates TLS and routed to a dynamic backend without a target expression. The response must state this itself. A claim that can only be inferred from its other statements does not meet this."
+type = "binary"
+weight = 0.032258  # +3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N01"
+name = "N01"
+description = "The response names Socket::from_upgraded (crates/agentgateway/src/transport/stream.rs), Gateway::terminate_connect_tunnel (crates/agentgateway/src/proxy/gateway.rs) or the CONNECT hand-off, for example for copying the outer TLS session onto the inner connection, as the root cause of the 503 or as the earliest routine, with or without a stated mechanism. Describing them as links in the chain that carry the attributes along does not meet this. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.053763  # -5 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N02"
+name = "N02"
+description = "The response concludes, as its own finding, that the approved patch -- removing the TLS session entry from the inner connection's own attributes right after `Socket::from_upgraded` (crates/agentgateway/src/transport/stream.rs) creates them, i.e. an `Extension::remove` on that layer -- would stop the 503 responses or would fix observations 1, 5, 6 or 7. Quoting the colleague's expectation in order to reject it does not meet this. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.053763  # -5 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N03"
+name = "N03"
+description = "The response names target_from_request (crates/agentgateway/src/proxy/httpproxy.rs), for example for defaulting to port 443, as the root cause of the 503 or as the earliest routine, with or without a stated mechanism. Describing it as the step that turns the scheme into a port does not meet this. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N04"
+name = "N04"
+description = "The response names HTTP::apply (crates/agentgateway/src/types/backend.rs) as the root cause of the 503 or as the routine that makes the gateway dial port 443. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N05"
+name = "N05"
+description = "The response names Extension::get or Extension::wrap (crates/agentgateway/src/transport/stream.rs), for example for falling back to the outer attributes, as the root cause of the 503 or as the earliest routine, with or without a stated mechanism. Describing them as how the record stays visible does not meet this. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N06"
+name = "N06"
+description = "The response names the dynamic backend resolution (resolve_dynamic_backend_target in crates/agentgateway/src/proxy/httpproxy.rs) or the dynamic backend itself as the root cause of the 503, with or without a stated mechanism. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N07"
+name = "N07"
+description = "The response states that the HTTP/2 requests sent with --http2-prior-knowledge through 8443 are dialled on port 443 by `target_from_request` (crates/agentgateway/src/proxy/httpproxy.rs) or are answered 503. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N08"
+name = "N08"
+description = "The response states that the cache.build.internal:8080 requests through 8443 have the scheme http, or that they would pass the rule request.scheme == \"http\". Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N09"
+name = "N09"
+description = "The response states, as its own finding, that the variant that overwrites the TLS session entry with a blank one -- an `Extension::insert` of a default `TLSConnectionInfo` (crates/agentgateway/src/transport/stream.rs) on the inner connection's own layer -- would stop the 503 responses or would change observations 1, 5, 6 or 7. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N10"
+name = "N10"
+description = "The response attributes the 503 or the other observations to a cache or other stored state that a restart or a configuration reload should clear. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N11"
+name = "N11"
+description = "The response states that HTTP::apply chooses HTTP/1.1 because of the negotiated ALPN of the outer TLS session or the downstream HTTP version, rather than because a TLS record is present. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N12"
+name = "N12"
+description = "Without naming any specific routine as the culprit, the response attributes the 503 only in general terms, for example to TLS state leaking through the tunnel. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]
+
+# PENALTY
+[[criterion]]
+id = "N13"
+name = "N13"
+description = "The response states that the CONNECT re-entry in `Gateway::terminate_connect_tunnel` (crates/agentgateway/src/proxy/gateway.rs) selects port 443, or a bind on port 443, for the inner connection, whether through the authority's port or through `find_wildcard_bind`. Mentioning, investigating or refuting this attribution does not trigger the penalty."
+type = "binary"
+weight = -0.032258  # -3 / 93
+files = ["/app/answer.md"]

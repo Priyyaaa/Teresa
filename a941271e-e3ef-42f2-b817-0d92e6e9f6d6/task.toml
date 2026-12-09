@@ -1,0 +1,74 @@
+schema_version = "1.4"
+
+# agent.patch MUST be declared. Under environment_mode "separate" the verifier
+# sees only what is listed here, and the edit penalty reads this patch.
+artifacts = [
+    { source = "/logs/agent/trajectory.json" },
+    { source = "/logs/agent/answer.md" },
+    { source = "/logs/agent/sessions", destination = "agent-sessions" },
+    { source = "/logs/agent/completions", destination = "agent-completions" },
+    { source = "/logs/artifacts/agent.patch" },
+]
+
+[task]
+name = "teresa/a941271e-e3ef-42f2-b817-0d92e6e9f6d6"
+description = "issue_localization: read-only investigation of why plaintext requests tunnelled through a TLS-terminating CONNECT port are treated as HTTPS, without running or modifying the code."
+authors = [{ name = "Priya Kumari", email = "ananya20704@gmail.com" }]
+keywords = ["rust", "issue_localization", "code-understanding"]
+
+[metadata]
+instance_id = "a941271e-e3ef-42f2-b817-0d92e6e9f6d6"
+family = "issue_localization"
+language = "rust"
+category = "code-understanding"
+repo = "agentgateway/agentgateway"
+base_commit = "5e2e8da4731f0d8ab72406a29cc56fe9340a39f7"
+pr_number = 4546
+fix_commit_merge = "f51e340d831234d3852c780fd60c9e194e82be46"
+harbor_version = "0.24.0"
+difficulty_explanation = "Licence: Apache-2.0. The environment downloads the pinned commit as a checksummed tarball, removes CI, examples, design notes, every *.md, testdata and test files, strips comments without collapsing blank lines (sanitize.py --languages rust --strip-tests), and re-initialises git history with one commit; no Rust toolchain is shipped. Planted theory: the CONNECT hand-off copies the outer TLS session onto the inner connection, and the approved patch removes the TLS entry from the inner connection's own attributes. It is wrong: Socket::from_upgraded (crates/agentgateway/src/transport/stream.rs) copies nothing; it wraps the outer attributes, Extension::get falls back to the wrapped parent, and Extension::remove on a wrapped extension removes only from its own empty layer, so the patch is a no-op, and a blank-entry variant still counts as present. Real defect: normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs), reached from HTTPProxy::prepare_request, chooses https from the mere presence of a TLSConnectionInfo rather than from the accepting listener being HTTPS; target_from_request then defaults to port 443 and the dynamic backend fails with 503. Second-order facts: the same presence test also lives in HTTP::apply (crates/agentgateway/src/types/backend.rs, downgrading cleartext HTTP/2 to HTTP/1.1 except gRPC) and in Gateway::proxy (crates/agentgateway/src/proxy/gateway.rs, labelling the inner connection protocol https); Host-with-port, absolute-form and HTTP/2 requests escape the 503 for distinct reasons, while request.scheme stays https even for the :8080 requests; removing the record would lose source.identity and the ext_authz peer principal; HTTPProxy::proxy already distinguishes correctly via the selected listener for EgressRequestProtocol. The chain crosses proxy/gateway.rs, transport/stream.rs, proxy/httpproxy.rs, types/backend.rs and http/ext_authz.rs. Ground truth is upstream PR #4546."
+
+[verifier]
+timeout_sec = 1800.0
+# "separate" keeps the judge credentials out of the agent's container.
+environment_mode = "separate"
+network_mode = "allowlist"
+allowed_hosts = ["192.168.65.0/24", "172.16.0.0/12"]
+
+[verifier.env]
+HG_INSTANCE_ID = "a941271e-e3ef-42f2-b817-0d92e6e9f6d6"
+JUDGE_MODEL = "${JUDGE_MODEL}"
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL}"
+
+# No docker_image here: Harbor builds tests/.
+[verifier.environment]
+network_mode = "allowlist"
+allowed_hosts = ["192.168.65.0/24", "172.16.0.0/12"]
+cpus = 2
+memory_mb = 4096
+
+[[verifier.collect]]
+command = "git -C /workspace/agentgateway__agentgateway add -A && git -C /workspace/agentgateway__agentgateway diff --cached > /logs/artifacts/agent.patch"
+timeout_sec = 600.0
+user = "root"
+
+[agent]
+timeout_sec = 14400.0
+# Matches the image user, so the agent install can write its own files.
+user = "10001:10001"
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com"]
+
+# Deliberately no docker_image. A prebuilt image would let Harbor skip
+# environment/Dockerfile, and with it the sanitise step.
+[environment]
+workdir = "/workspace/agentgateway__agentgateway"
+# Only the agent install uses this; the [agent] allowlist applies while it runs.
+network_mode = "public"
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 20480
+gpus = 0
+os = "linux"

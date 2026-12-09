@@ -1,0 +1,49 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.09kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-bookworm@sha256:5560e9ab8709f459489e5b8aa696eda8a07ef821e14bb122be62d91234bfa98b
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [fetch 1/3] FROM docker.io/library/python:3.12-bookworm@sha256:5560e9ab8709f459489e5b8aa696eda8a07ef821e14bb122be62d91234bfa98b
+#5 resolve docker.io/library/python:3.12-bookworm@sha256:5560e9ab8709f459489e5b8aa696eda8a07ef821e14bb122be62d91234bfa98b 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 34B done
+#4 DONE 0.0s
+
+#6 [fetch 2/3] COPY sanitize.py /opt/hg/sanitize.py
+#6 CACHED
+
+#7 [fetch 3/3] RUN source_sha256="ee57750665a4697d848981dec91c96da59083ecd153731550bd7bd0b1465d46f"  && curl -fsSL --retry 3 -o /tmp/source.tgz https://codeload.github.com/agentgateway/agentgateway/tar.gz/5e2e8da4731f0d8ab72406a29cc56fe9340a39f7  && echo "${source_sha256}  /tmp/source.tgz" | sha256sum -c -  && mkdir -p /snapshot/agentgateway__agentgateway  && tar -xzf /tmp/source.tgz --strip-components=1 -C /snapshot/agentgateway__agentgateway  && rm -f /tmp/source.tgz  && cd /snapshot/agentgateway__agentgateway  && rm -rf .github examples design architecture img  && find . -type d -name testdata -prune -exec rm -rf {} +  && find . -type f \( -name '*.md' -o -name '*_test.rs' -o -name '*_tests.rs' -o -name '*_test.go' -o -name '*.test.ts' -o -name '*.test.tsx' -o -name '*.spec.ts' \) -delete  && python3 -c 'import runpy,sys; s=runpy.run_path(sys.argv.pop(1)); s["main"].__globals__["_collapse_blank_runs"]=lambda text:text; raise SystemExit(s["main"]())' /opt/hg/sanitize.py /snapshot/agentgateway__agentgateway --languages rust --strip-tests --no-reset-git  && rm -rf .git .github  && find . \( -name AGENTS.md -o -name AGENT.md -o -name CLAUDE.md -o -name GEMINI.md -o -name .claude -o -name .cursor -o -name .gemini -o -name __pycache__ \) -prune -exec rm -rf {} +  && git init -q -b base .  && git -c user.email=harbor@local -c user.name=harbor add -A  && git -c user.email=harbor@local -c user.name=harbor commit -q -m base  && chmod -R a+rX,go-w /snapshot  && (cd /opt/hg && rm -f sanitize.py) && rmdir /opt/hg
+#7 CACHED
+
+#8 [runtime 3/4] COPY --from=fetch --chown=10001:10001 /snapshot/ /workspace/
+#8 CACHED
+
+#9 [runtime 2/4] RUN apt-get update  && apt-get install -y --no-install-recommends git ripgrep  && rm -rf /var/lib/apt/lists/*  && groupadd -g 10001 agent  && useradd -u 10001 -g 10001 -m -s /bin/bash agent  && mkdir -p /logs/agent /logs/artifacts /logs/verifier  && chown -R 10001:10001 /logs  && git config --system --add safe.directory '*'  && git config --system core.checkStat minimal  && git config --system core.trustctime false
+#9 CACHED
+
+#10 [runtime 4/4] WORKDIR /workspace/agentgateway__agentgateway
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:44e81a0da1d0a42c87271e847c09239e73c881d0b2f82aa21a198ee56c9b9424 done
+#11 exporting config sha256:0e0d46dc4999297907d3b92de347bedf39a345ceb8b62795e0ad9b8d9035860c done
+#11 exporting attestation manifest sha256:bcbb98386443d2c66593aaa81e63f9f7d2f40e79e51cfc7245a43f63bcc99d9b 0.0s done
+#11 exporting manifest list sha256:08f6432088579411d3a87e63c54defccad30d875ac70538811b7d9f212e22b44 0.0s done
+#11 naming to docker.io/library/qc-l1-env:a941271e-e3ef-42f2-b817-0d92e6e9f6d6
+#11 naming to docker.io/library/qc-l1-env:a941271e-e3ef-42f2-b817-0d92e6e9f6d6 done
+#11 unpacking to docker.io/library/qc-l1-env:a941271e-e3ef-42f2-b817-0d92e6e9f6d6 done
+#11 DONE 0.1s

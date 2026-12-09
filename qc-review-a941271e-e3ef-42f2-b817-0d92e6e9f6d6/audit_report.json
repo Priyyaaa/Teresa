@@ -1,0 +1,439 @@
+{
+  "base_commit_checked": true,
+  "findings": [
+    {
+      "check": "C3a",
+      "evidence": "observed: 3 token(s) in fenced/indented blocks only",
+      "file": "instruction.md",
+      "fix": "confirm the fenced block is the intended start surface and names no symbol the agent is supposed to discover",
+      "problem": "3 answer symbol(s) appear only inside the instruction's given code block, read as the start surface rather than a leak",
+      "severity": "LOW"
+    },
+    {
+      "check": "C10",
+      "evidence": "observed: no '<!-- harbor-canary ... -->' in first 200 chars",
+      "file": "instruction.md",
+      "fix": "prepend a leading comment with a canary GUID",
+      "problem": "no leading canary comment in instruction.md",
+      "severity": "LOW"
+    },
+    {
+      "check": "K6",
+      "evidence": "observed: 'investigating or refuting this attribution does not trigger the penalty' x13",
+      "file": "tests/judge.toml",
+      "fix": "grade that fact once, in the criterion for the question that asks it; strip it from the others",
+      "problem": "one clause is appended to 13 criteria, so a single fact is paid 13 times and each criterion fails on it",
+      "severity": "MEDIUM"
+    },
+    {
+      "check": "K14",
+      "evidence": "observed: C10: normalize_uri, prepare_request, target_from_request; E03: normalize_uri, prepare_request; V02: normalize_uri, prepare_request; S01: normalize_uri, prepare_request; F02: normalize_uri, prepare_request; F03: normalize_uri, prepare_request; X01: normalize_uri, prepare_request",
+      "file": "tests/judge.toml",
+      "fix": "Tier 2 rules each candidate (fidelity.k14_rulings): a specific the answer cannot explain the mechanism without is a referent (reject); one a correct answer could omit is over-demand -> reword to the mechanism with '(naming X is not required)'",
+      "problem": "7 criterion/criteria on EXPLAIN/CHOOSE questions name specifics the instruction never asks for; each may demand more than its question (client item 4)",
+      "severity": "MEDIUM"
+    }
+  ],
+  "l1_stage": "L1.2",
+  "qc_prompt_revision": "2026-10-27/harbor-0.24.0+rewardkit-0.2.x",
+  "repo_source": "cached agentgateway/agentgateway@5e2e8da4731f",
+  "severity_counts": {
+    "BLOCKING": 0,
+    "HIGH": 0,
+    "LOW": 2,
+    "MEDIUM": 2
+  },
+  "stats": {
+    "bounded": {
+      "bounded_sum": false,
+      "split": {
+        "correct_reward": 0.999999,
+        "correct_score_judge": 0.9999990000000001,
+        "correct_score_test_output": 1.0,
+        "p_judge": 0.9999990000000001,
+        "p_test_output": 1.0,
+        "share_judge": 0.799999,
+        "share_test_output": 0.2,
+        "test_output_process_paid": [
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "displayed_definition",
+          "answer_grounded"
+        ],
+        "test_unit_reward": 0.2
+      }
+    },
+    "c": {
+      "answer_leak_tokens": 50,
+      "closing_account_lines": [
+        "Whoever is on call when this comes back will have only your closing write-up to work from: they were not part of this investigation and will see nothing else of it."
+      ],
+      "instruction_artifact_asks": 0,
+      "leak_tokens_in_given_snippet": 3,
+      "paraphrase_containment": 0.0026
+    },
+    "c5": {
+      "dead_path_literal_count": 0,
+      "hidden_literal_count": 0
+    },
+    "c6": {
+      "statement_only_criteria": [],
+      "statement_only_share": 0.0,
+      "statement_only_weight": 0.0,
+      "total_positive_weight": 0.9999990000000002
+    },
+    "d2": {
+      "pairs_checked": 5,
+      "pairs_missing_symbol": 0,
+      "pairs_total": 5,
+      "pairs_unresolved": 0,
+      "skipped": false
+    },
+    "d3": {
+      "compiled_files_targeted": [
+        "crates/agentgateway/src/http/ext_authz.rs",
+        "crates/agentgateway/src/proxy/gateway.rs",
+        "crates/agentgateway/src/proxy/httpproxy.rs",
+        "crates/agentgateway/src/transport/stream.rs",
+        "crates/agentgateway/src/types/backend.rs"
+      ],
+      "essential_file_count": 5,
+      "judged_files_cited": [
+        "crates/agentgateway/src/http/ext_authz.rs",
+        "crates/agentgateway/src/proxy/gateway.rs",
+        "crates/agentgateway/src/proxy/httpproxy.rs",
+        "crates/agentgateway/src/transport/stream.rs",
+        "crates/agentgateway/src/types/backend.rs"
+      ]
+    },
+    "dh": {
+      "behavioural_negative_count": 0,
+      "decoy_vocabulary_hits": 0,
+      "exclusion_criterion_count": 33,
+      "negate_true_count": 0,
+      "penalty_count": 13,
+      "unrefutable_negative_count": 0
+    },
+    "discrimination_static": {
+      "covers": "rubric-side discrimination that is decidable from text: whether positives demand undisclosed tokens, whether any criterion can be lost, and whether negatives name a refutable target",
+      "does_not_cover": "actual scored discrimination. No judge model is invoked, so judge stability, prompt sensitivity, and the real oracle-vs-empty reward gap stay for L1.4 / L1.5. A static pass is NOT an executed pass.",
+      "negated_total": 46,
+      "parrot_criterion_ids": [],
+      "parrot_earnable": 0,
+      "positive_total": 33,
+      "probes": {
+        "negative_names_a_target": {
+          "detail": "44 penalty or decoy-exclusion criteria name a concrete symbol or path a wrong answer could be refuted against",
+          "passed": true
+        },
+        "positive_requires_discovery": {
+          "detail": "0 of 33 positive criteria are earnable by quoting instruction.md",
+          "passed": true
+        },
+        "wrong_answer_can_lose": {
+          "detail": "46 penalty or decoy-exclusion criteria (negative weight, or 'does not attribute it to ...'; negate = true does not count, G7); with none, every answer scores alike",
+          "passed": true
+        }
+      },
+      "probes_passed": 3,
+      "probes_total": 3,
+      "ran": true,
+      "rubric_source": "tests/judge.toml"
+    },
+    "e": {
+      "criteria_count": 46,
+      "exclusion_criteria": 33,
+      "floor_basis": "fixed family floor",
+      "floor_negative": 3,
+      "floor_positive": 10,
+      "integer_judge_weights": 0,
+      "judge_model_overridden_in_test_sh": true,
+      "judge_positive_total": 93,
+      "judge_reads_history": false,
+      "judge_samples": 1,
+      "judge_weight_scale": {
+        "importances": [
+          -5,
+          -3,
+          1,
+          3,
+          5
+        ],
+        "ok": true,
+        "positive_sum": 0.999999,
+        "problems": [],
+        "total": 93
+      },
+      "max_criterion_jaccard": 0.0,
+      "negative_count": 13,
+      "negative_count_by_flag": 0,
+      "negative_weight_values": 13,
+      "negative_weight_without_negate": 13,
+      "non_atomic_count": 0,
+      "non_atomic_ids": [],
+      "non_atomic_share": 0.0,
+      "not_self_contained_count": 0,
+      "not_self_contained_ids": [],
+      "positive_count": 33,
+      "process_criteria": [],
+      "rubric_source": "tests/judge.toml"
+    },
+    "e2": {
+      "compiled_positive_share": 0.9722,
+      "compiled_positive_weight": 35.0,
+      "judged_positive_weight": 0.9999990000000002
+    },
+    "e_overlap": {
+      "deterministic_penalty": -5.0,
+      "id_overlap_count": 0,
+      "read_only_share": 0.0,
+      "target_overlap_count": 0
+    },
+    "f": {
+      "blind_criteria": [],
+      "criteria_registered_total": 30,
+      "hardcoded_criteria": [],
+      "integer_test_output_weights": 0,
+      "positive_polarity_patch_checks": [],
+      "rk_calls_explicit": 16,
+      "targets_rows": 14,
+      "test_output_positive_total": 35,
+      "test_output_top_share": 0.1429,
+      "test_output_unweighted": [],
+      "test_output_weight_scale": {
+        "importances": [
+          -5,
+          1,
+          3,
+          5
+        ],
+        "ok": true,
+        "positive_sum": 1.0,
+        "problems": [],
+        "total": 35
+      }
+    },
+    "g": {
+      "answer_sources": {
+        "assignments": [
+          "\"\\n\".join(dict.fromkeys(p for p in (_last_step_message(doc), _finish_message(doc)) if p.st",
+          "_session_message()",
+          "p.read_text(encoding=\"utf-8\", errors=\"replace\") if p.is_file() else \"\""
+        ],
+        "combined": true,
+        "finish_readers": [
+          "_finish_message"
+        ],
+        "guarded_cascade": true,
+        "join_covers_both": true,
+        "joined": true,
+        "or_chained": false,
+        "readable": true,
+        "reads_finish_message": true,
+        "reads_last_step_message": true,
+        "staged_var": "answer",
+        "step_readers": [
+          "_last_step_message"
+        ]
+      },
+      "exposed_dimensions": [
+        "test_output",
+        "judge"
+      ],
+      "reward_out": {
+        "cleared_before_scoring": true,
+        "grader_exit_propagated": "captures $? into $rk_rc and exits with it",
+        "reward_out": "/logs/verifier/reward.json",
+        "workspace": "/app"
+      },
+      "rewardkit_baked_in": true,
+      "rewardkit_prefers_local": false,
+      "test_output_has_negative_weight": true
+    },
+    "i": {
+      "base_commit_paths_ambiguous": 0,
+      "base_commit_paths_checked": 5,
+      "base_commit_paths_resolved_by_build": 0,
+      "base_commit_paths_resolved_by_tail": 0,
+      "base_commit_paths_unresolved": 0
+    },
+    "k": {
+      "k1": {
+        "evaluated": true,
+        "share": {
+          "Q1": 0.0699,
+          "Q10": 0.0323,
+          "Q11": 0.0591,
+          "Q12": 0.0914,
+          "Q13": 0.043,
+          "Q14": 0.0323,
+          "Q15": 0.0323,
+          "Q16": 0.0323,
+          "Q17": 0.0323,
+          "Q2": 0.1989,
+          "Q3": 0.0484,
+          "Q4": 0.0484,
+          "Q5": 0.129,
+          "Q6": 0.0323,
+          "Q7": 0.0538,
+          "Q8": 0.0323,
+          "Q9": 0.0323
+        },
+        "thin_questions": {},
+        "uncovered": [],
+        "unmapped": []
+      },
+      "k10": {
+        "contradictions": [],
+        "criteria": 46
+      },
+      "k11": {
+        "session_criteria": []
+      },
+      "k12": {
+        "absent": {},
+        "evaluated": true
+      },
+      "k13": {
+        "copies": [],
+        "full_clone": false
+      },
+      "k14": {
+        "candidates": {
+          "C10": [
+            "normalize_uri",
+            "prepare_request",
+            "target_from_request"
+          ],
+          "E03": [
+            "normalize_uri",
+            "prepare_request"
+          ],
+          "F02": [
+            "normalize_uri",
+            "prepare_request"
+          ],
+          "F03": [
+            "normalize_uri",
+            "prepare_request"
+          ],
+          "S01": [
+            "normalize_uri",
+            "prepare_request"
+          ],
+          "V02": [
+            "normalize_uri",
+            "prepare_request"
+          ],
+          "X01": [
+            "normalize_uri",
+            "prepare_request"
+          ]
+        },
+        "evaluated": true
+      },
+      "k15": {
+        "anthropic": true,
+        "list_trajectory": true,
+        "no_artifacts": true,
+        "openai": true
+      },
+      "k19": {
+        "criteria": 3,
+        "direct_calls": [],
+        "evaluated": true
+      },
+      "k20": {
+        "evaluated": false,
+        "reason": "no --baseline shipped copy given"
+      },
+      "k22": {
+        "evaluated": false,
+        "reason": "no --baseline shipped copy given"
+      },
+      "k2324": {
+        "count_thresholds": {},
+        "evaluated": true,
+        "off_path_displays": []
+      },
+      "k3": {
+        "finish": true,
+        "plain": true
+      },
+      "k456": {
+        "k4": [],
+        "k5": [],
+        "k6": {
+          "investigating or refuting this attribution does not trigger the penalty": 13
+        }
+      },
+      "k8": {
+        "checked": {
+          "python:3.12-bookworm@sha256:5560e9ab8709f459489e5b8aa696eda8a07ef821e14bb122be62d91234bfa98b": [
+            "linux/386",
+            "linux/amd64",
+            "linux/arm",
+            "linux/arm64",
+            "linux/ppc64le",
+            "unknown/unknown"
+          ]
+        },
+        "undetermined": []
+      },
+      "k9": {
+        "python": "3.12"
+      }
+    },
+    "k_client": {
+      "calendar_reads": [],
+      "deleted": [
+        "architecture",
+        "design",
+        "examples",
+        "git",
+        "github",
+        "img",
+        "sanitize.py)"
+      ],
+      "graded_and_deleted": [],
+      "grounding": {
+        "all_or_nothing": [],
+        "floors": [],
+        "grounding": [
+          "answer_grounded"
+        ],
+        "parsed": true
+      },
+      "k12_missing_paths": [],
+      "k12_paths_evaluated": true,
+      "order_pins": []
+    },
+    "noop": {
+      "noop_paid_judge": [],
+      "noop_paid_test_output": []
+    },
+    "rewardkit": {
+      "pytest_style_functions": 0,
+      "reward_weight_keys_declared": [
+        "judge",
+        "test_output"
+      ],
+      "uses_criterion_decorator": true
+    }
+  },
+  "task_dir": "/mnt/c/Users/PriyaKumari/Desktop/TRY11 - Copy (2)/T_2/a941271e-e3ef-42f2-b817-0d92e6e9f6d6",
+  "task_family": "issue_localization",
+  "task_fingerprint": "1d977da17cb830290dee415cb545ae8def7325ec660b908607a9a83a86503461",
+  "task_uuid": "a941271e-e3ef-42f2-b817-0d92e6e9f6d6"
+}

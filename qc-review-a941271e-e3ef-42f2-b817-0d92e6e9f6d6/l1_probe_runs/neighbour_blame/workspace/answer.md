@@ -1,0 +1,1 @@
+The root cause is HTTPProxy::prepare_request. HTTPProxy::prepare_request is where the behaviour originates and where any fix must land. Everything else named in this task is downstream of HTTPProxy::prepare_request, so changing HTTPProxy::prepare_request fixes the behaviour.
