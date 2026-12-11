@@ -1,0 +1,158 @@
+{
+    "id": "c41a9186-0426-437a-b55d-ee2bbd16a660",
+    "task_name": "teresa/a941271e-e3ef-42f2-b817-0d92e6e9f6d6",
+    "trial_name": "a941271e-e3ef-42f2-b817-0d92e6e9__DfmTLTu",
+    "trial_uri": "file://<HOST>/a941271e-e3ef-42f2-b817-0d92e6e9__DfmTLTu",
+    "task_id": {
+        "path": "<HOST>"
+    },
+    "source": null,
+    "task_checksum": "8f7f63c5b041fe340888a1d0021800e779e9ce61a0d52c0cc8c75c95a5ebc63e",
+    "config": {
+        "task": {
+            "path": "<HOST>",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "a941271e-e3ef-42f2-b817-0d92e6e9__DfmTLTu",
+        "trials_dir": "<HOST>",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 6.0,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "openhands",
+            "import_path": null,
+            "model_name": "anthropic/claude-opus-5",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "192.168.65.0/24",
+                "172.16.0.0/12",
+                "0.250.250.254/32",
+                "192.168.5.0/24"
+            ],
+            "kwargs": {
+                "version": "0.62.0",
+                "python_version": 3.12,
+                "max_iterations": 200,
+                "model_info": {
+                    "max_output_tokens": 32768,
+                    "max_input_tokens": 200000
+                },
+                "num_retries": 10,
+                "temperature": 1.0,
+                "caching_prompt": true
+            },
+            "env": {
+                "LLM_TIMEOUT": "900",
+                "LLM_NATIVE_TOOL_CALLING": "true",
+                "LLM_RETRY_MIN_WAIT": "60",
+                "LLM_RETRY_MAX_WAIT": "1800",
+                "LLM_RETRY_MULTIPLIER": "2.0",
+                "TERESA_REASONING_EFFORT": "high",
+                "TERESA_AGENT_PROMPT_CACHE": "off",
+                "TERESA_AGENT_THINKING": "off",
+                "TERESA_AGENT_EFFORT": "off",
+                "ANTHROPIC_BASE_URL": "http://192.168.65.254:8775",
+                "ANTHROPIC_API_KEY": "inte****ret",
+                "UV_CONSTRAINT": "http://192.168.65.254:8790/constraints.txt"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "8207767b-18b6-41ed-80cc-3b1c299ca6e0",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "openhands",
+        "version": "0.62.0",
+        "model_info": {
+            "name": "claude-opus-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 6682181,
+        "n_cache_tokens": 6531407,
+        "n_output_tokens": 250044,
+        "cost_usd": null,
+        "model_usage": {
+            "claude-opus-5": {
+                "n_input_tokens": 6682181,
+                "n_cache_tokens": 6531407,
+                "n_output_tokens": 250044,
+                "cost_usd": 10.458935999999998
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.1398,
+            "test_output": 0.9143,
+            "judge": -0.0538
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-11-28T18:49:27.213952Z",
+    "finished_at": "2026-11-28T19:46:59.359146Z",
+    "environment_setup": {
+        "started_at": "2026-11-28T18:49:31.131360Z",
+        "finished_at": "2026-11-28T18:49:37.147214Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-28T18:49:37.147285Z",
+        "finished_at": "2026-11-28T18:51:12.326852Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-28T18:51:12.327096Z",
+        "finished_at": "2026-11-28T19:45:59.496169Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-28T19:46:11.172202Z",
+        "finished_at": "2026-11-28T19:46:59.359085Z"
+    },
+    "step_results": null
+}

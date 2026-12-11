@@ -1,0 +1,50 @@
+[
+  {
+    "source": "/logs/artifacts",
+    "destination": "artifacts/logs/artifacts",
+    "type": "directory",
+    "status": "ok",
+    "service": null,
+    "exclude": []
+  },
+  {
+    "source": "/logs/agent/trajectory.json",
+    "destination": "artifacts/logs/agent/trajectory.json",
+    "type": "file",
+    "status": "ok",
+    "service": null,
+    "exclude": []
+  },
+  {
+    "source": "/logs/agent/answer.md",
+    "destination": "artifacts/logs/agent/answer.md",
+    "type": "file",
+    "status": "failed",
+    "service": null,
+    "exclude": []
+  },
+  {
+    "source": "/logs/agent/sessions",
+    "destination": "artifacts/agent-sessions",
+    "type": "directory",
+    "status": "ok",
+    "service": null,
+    "exclude": []
+  },
+  {
+    "source": "/logs/agent/completions",
+    "destination": "artifacts/agent-completions",
+    "type": "directory",
+    "status": "ok",
+    "service": null,
+    "exclude": []
+  },
+  {
+    "source": "/logs/artifacts/agent.patch",
+    "destination": "artifacts/logs/artifacts/agent.patch",
+    "type": "file",
+    "status": "skipped",
+    "service": null,
+    "exclude": []
+  }
+]

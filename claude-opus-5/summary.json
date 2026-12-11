@@ -1,0 +1,82 @@
+{
+  "instance_id": "a941271e-e3ef-42f2-b817-0d92e6e9f6d6",
+  "model": "claude-opus-5",
+  "n_runs": 1,
+  "agent": "openhands",
+  "agent_version": "0.62.0",
+  "dimensions": {
+    "pytest": {
+      "mean": 0.9143,
+      "median": 0.9143,
+      "min": 0.9143,
+      "max": 0.9143,
+      "stdev": 0.0,
+      "n": 1
+    },
+    "rubric": {
+      "mean": -0.0538,
+      "median": -0.0538,
+      "min": -0.0538,
+      "max": -0.0538,
+      "stdev": 0.0,
+      "n": 1
+    },
+    "reward": {
+      "mean": 0.1398,
+      "median": 0.1398,
+      "min": 0.1398,
+      "max": 0.1398,
+      "stdev": 0.0,
+      "n": 1
+    }
+  },
+  "runs": [
+    {
+      "run": "run-01",
+      "harbor_trial": "a941271e-e3ef-42f2-b817-0d92e6e9__DfmTLTu",
+      "pytest": 0.9143,
+      "rubric": -0.0538,
+      "reward": 0.1398,
+      "tokens": {
+        "input_fresh": 164,
+        "cache_read": 6531407,
+        "cache_write": 150610,
+        "output": 250044,
+        "reasoning": 0
+      }
+    }
+  ],
+  "pass_at_k": {
+    "threshold": 0.7,
+    "note": "computed here; harbor's requires binary 0/1 rewards",
+    "k": {
+      "1": 0.0
+    }
+  },
+  "harbor_ran_on": {
+    "a941271e-opus5-fixed-20261128-184710": {
+      "version": "0.24.0",
+      "is_editable": false
+    }
+  },
+  "tokens": {
+    "input_fresh": 164,
+    "cache_read": 6531407,
+    "cache_write": 150610,
+    "output": 250044,
+    "reasoning": 0
+  },
+  "cost": {
+    "basis": "derived at list price; inference ran on a subscription bridge and was not metered per call, so harbor records cost_usd: null",
+    "source": "litellm.model_cost",
+    "usd_per_mtok": {
+      "input": 5.0,
+      "cache_read": 0.5,
+      "cache_write": 6.25,
+      "output": 25.0
+    },
+    "usd": 10.4589,
+    "without_cache_usd": 39.662,
+    "cache_saving_usd": 29.2031
+  }
+}
