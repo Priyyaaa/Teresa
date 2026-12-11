@@ -1,0 +1,16 @@
+{
+  "layer": "L2",
+  "reviewer": "judge_review",
+  "trials_reviewed": 1,
+  "not_reviewable": [],
+  "trials": [
+    {
+      "trial": "claude-opus-5/run-01",
+      "criteria_reviewed": 46,
+      "false_credit": [],
+      "false_zero": [],
+      "agreed": 46
+    }
+  ],
+  "findings": []
+}

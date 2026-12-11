@@ -1,0 +1,96 @@
+{
+  "reward": {
+    "aggregation": "weighted-mean",
+    "components": [
+      {
+        "name": "test_output",
+        "weight": 0.2,
+        "detail": {
+          "score": 0.0,
+          "criteria": [
+            {
+              "name": "normalize",
+              "weight": 0.14285714285714285,
+              "value": 0.0
+            },
+            {
+              "name": "prepare",
+              "weight": 0.08571428571428572,
+              "value": 0.0
+            },
+            {
+              "name": "http_proxy",
+              "weight": 0.08571428571428572,
+              "value": 0.0
+            },
+            {
+              "name": "target",
+              "weight": 0.08571428571428572,
+              "value": 0.0
+            },
+            {
+              "name": "upgraded",
+              "weight": 0.08571428571428572,
+              "value": 0.0
+            },
+            {
+              "name": "ext_get",
+              "weight": 0.08571428571428572,
+              "value": 0.0
+            },
+            {
+              "name": "ext_remove",
+              "weight": 0.08571428571428572,
+              "value": 0.0
+            },
+            {
+              "name": "http_apply",
+              "weight": 0.08571428571428572,
+              "value": 0.0
+            },
+            {
+              "name": "gw_proxy",
+              "weight": 0.08571428571428572,
+              "value": 0.0
+            },
+            {
+              "name": "connect",
+              "weight": 0.02857142857142857,
+              "value": 0.0
+            },
+            {
+              "name": "tls_ident",
+              "weight": 0.02857142857142857,
+              "value": 0.0
+            },
+            {
+              "name": "dyn_target",
+              "weight": 0.02857142857142857,
+              "value": 0.0
+            },
+            {
+              "name": "tunnel",
+              "weight": 0.02857142857142857,
+              "value": 0.0
+            },
+            {
+              "name": "principal",
+              "weight": 0.02857142857142857,
+              "value": 0.0
+            },
+            {
+              "name": "answer_grounded",
+              "weight": 0.02857142857142857,
+              "value": 0.0
+            },
+            {
+              "name": "modified_code_penalty",
+              "weight": -0.14285714285714285,
+              "value": 0.0
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

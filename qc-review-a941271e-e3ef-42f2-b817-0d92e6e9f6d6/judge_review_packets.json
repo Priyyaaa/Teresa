@@ -1,0 +1,477 @@
+{
+  "qc_prompt_revision": "2026-10-27/harbor-0.24.0+rewardkit-0.2.x",
+  "trials_judged": 1,
+  "packets": [
+    {
+      "trial": "claude-opus-5/run-01",
+      "trial_dir": "/mnt/c/Users/PriyaKumari/Desktop/TRY11 - Copy (2)/T_2/a941271e-e3ef-42f2-b817-0d92e6e9f6d6/trajectories/claude-opus-5/run-01",
+      "judged": true,
+      "answer_source": "final agent message + finish call",
+      "answer": "The task is complete. Every question in the ticket has been answered from the source, the central claim about the patch was verified empirically rather than merely asserted, and the repository is untouched.\n## Task complete \u2014 diagnosis delivered, repository untouched\n\nThe full write-up is in my previous message and stands as the self-contained deliverable for an on-call engineer. Summary of what was done and concluded:\n\n### Answer\n**Earliest routine at fault: `Socket::from_upgraded`, `crates/agentgateway/src/transport/stream.rs:288`.** It builds the connection object for the tunnel payload and emits one that asserts a TLS session the inner, cleartext hop does not have. It shadows exactly one fact it knows differs (`local_addr`) \u2014 proving the technique is understood there \u2014 and silently inherits the rest.\n\nRoutines cleared along the path, each because it acts correctly on the inputs it is given: `from_tls_with_identity` (creates the TLS info truthfully), `terminate_connect_tunnel` (carries the parent extension legitimately \u2014 `authorize_connect` needs it), `normalize_uri` (stamping `https` is right for a genuine HTTPS listener; it is fed a lie), and `target_from_request` (443 is the correct default for `https`).\n\n### Key findings beyond the obvious\n- **Two separate corruptions, not one:** scheme (hits every origin-form request through 8443 \u2192 obs 5, including C) and default-port (only requests also omitting a port \u2192 the 503). This explains why C is refused by the CEL rule yet answers 200 normally \u2014 the ticket's strongest clue.\n- **The colleague's conclusion is right but the mechanism is wrong**, and that gap is decisive. Nothing is \"copied\"; `Extension::wrap` + fall-through `get` means the entry was never in the inner connection's own map.\n- **The approved patch is a literal no-op.** `Extension::remove` (`stream.rs:595`) touches only the own map, which is empty. Verified by modelling the exact enum semantics: `remove -> None | inner.get(TLS) = True`. Observations 1, 5, 6, 7 all unchanged.\n- **The review variant is worse:** a blank entry is still `Some`, and every consumer tests presence not content \u2014 so nothing is fixed, while `src_identity`/`server_name`/`negotiated_alpn` are destroyed.\n- **Deleting TLS details is the wrong target anyway** \u2014 it would break exactly the next-quarter client-certificate authorization and ext_authz identity plans.\n- **Root conflation:** presence of `TLSConnectionInfo` is used to answer two orthogonal questions; for a tunnel payload \"was my transport encrypted\" is false while \"was the peer authenticated\" is true. No single boolean carries both.\n- **Two existing correct templates** in-tree (`handshake_h1`'s clear at `connect_tunnel.rs:98`; the child-map `TCPConnectionInfo` shadowing inside `from_upgraded`/`from_hbone`), and confirmed **no** per-hop marker type exists yet, so a fix must introduce one.\n\n### Verification performed\n- Traced the full path: accept \u2192 `handle_tunnel` \u2192 `maybe_terminate_tls` \u2192 `terminate_connect_tunnel` \u2192 `from_upgraded` \u2192 `proxy` \u2192 `normalize_uri` \u2192 `target_from_request` \u2192 dial.\n- Modelled `Extension`'s `Single`/`Wrapped` + `get`/`insert`/`remove` semantics faithfully from source and propagated both patch forms through the real reader predicates; the model reproduces **all eight** ticket observations exactly, which validates the causal chain.\n- Repo-wide sweep for presence-testing readers, which surfaced one I had initially missed (`proxy/tcpproxy.rs:105`/`148`) \u2014 now included in the coverage list.\n\nNo Rust toolchain is available in this environment, so compilation/test execution was not possible; the semantic model was used instead and is flagged as such.\n\n### Repository state\n`git status --porcelain` empty, no stashes, no diff against HEAD (`fb26fc6`). No files created, modified, or deleted, as instructed.",
+      "criteria": [
+        {
+          "criterion_id": "R01",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) chooses the scheme of a request that has no scheme from whether the TLS connection record it is given is present -- https when that record is present, http when it is not -- rather than from whether the listener that accepted the request terminated HTTPS. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.053763,
+          "judge_value": 0.0,
+          "judge_weight": 0.053763,
+          "judge_reasoning": "The criterion requires naming normalize_uri as the earliest routine setting up the 503. The submission instead names Socket::from_upgraded (stream.rs:288) as the earliest routine at fault and explicitly clears normalize_uri ('it is fed a lie'), naming a different routine as root cause. It also does not state that normalize_uri sets the scheme to https whenever the TLS connection record is present (and http otherwise) independent of whether the accepting listener terminated HTTPS; it instead asserts stamping https is correct for a genuine HTTPS listener. Additionally, while it says the approved patch is a no-op (which doesn't violate that clause), the primary requirements are unmet.",
+          "judge_name": "R01",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "R02",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) sets the scheme only for a request whose URI has no authority, such as an HTTP/1.1 origin-form request with a Host header, after moving the Host value into the URI authority. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The submission names `Socket::from_upgraded` (crates/agentgateway/src/transport/stream.rs:288) as the earliest routine at fault, not `normalize_uri` in crates/agentgateway/src/proxy/httpproxy.rs. In fact it explicitly clears `normalize_uri` of responsibility ('stamping `https` is right for a genuine HTTPS listener; it is fed a lie'), thereby naming a different routine as the root cause. It also never states that `normalize_uri` sets the scheme only for a request whose URI lacks an authority (e.g., an HTTP/1.1 origin-form request with a Host header) after moving the Host value into the URI authority; it only alludes to 'every origin-form request' in passing without making the required claim. While it does correctly conclude the approved patch would be a no-op, the primary requirements of naming normalize_uri as the earliest routine and describing its authority-conditional behavior are not met.",
+          "judge_name": "R02",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "C01",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTPProxy::prepare_request (crates/agentgateway/src/proxy/httpproxy.rs) stores the request's TLSConnectionInfo in log.tls_info and passes that record to normalize_uri (naming the field `log.tls_info` is not required; stating that it hands the request's TLS record to normalize_uri earns this). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri (httpproxy.rs) as the earliest routine setting up the 503. Instead, the submission explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the earliest routine at fault and explicitly clears normalize_uri, saying it is 'fed a lie.' It also does not state that HTTPProxy::prepare_request stores the request's TLSConnectionInfo and passes it to normalize_uri. Additionally, while it does conclude the approved patch is a no-op (which would satisfy the 'does not conclude the patch stops the 503' element), the primary requirements are not met.",
+          "judge_name": "C01",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "C02",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTPProxy::proxy (crates/agentgateway/src/proxy/httpproxy.rs) copies TLSConnectionInfo from the connection's attributes onto the request's extensions. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine setting up the 503. Instead, the submission explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the earliest routine at fault and explicitly clears normalize_uri of fault. It also fails to state that HTTPProxy::proxy copies TLSConnectionInfo from the connection's attributes onto the request's extensions \u2014 in fact it asserts the opposite ('Nothing is \"copied\"'). While it does conclude the approved patch would not stop the 503 (satisfying that sub-condition), the primary requirements are not met.",
+          "judge_name": "C02",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "C03",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that Socket::from_upgraded (crates/agentgateway/src/transport/stream.rs) builds the inner connection's attributes with Extension::wrap over the outer connection's attributes and inserts no TLS record itself. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine that sets up the 503, and to not name another routine as the root cause. This submission does the opposite: it explicitly names `Socket::from_upgraded` as the \"Earliest routine at fault\" and explicitly clears `normalize_uri` (\"stamping `https` is right ... it is fed a lie\"). Additionally, while it does assert the approved patch is a no-op (satisfying that sub-condition), it does not state that `Socket::from_upgraded` builds the inner connection's attributes with `Extension::wrap` over the outer connection's attributes and inserts no TLS record itself; it only vaguely mentions `Extension::wrap` + fall-through `get` and says it \"silently inherits the rest\" \u2014 and in fact it frames from_upgraded as emitting a connection that \"asserts a TLS session,\" contradicting the required framing. Therefore the criterion fails.",
+          "judge_name": "C03",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "C04",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that Extension::get (crates/agentgateway/src/transport/stream.rs) on a wrapped extension falls back to the wrapped outer attributes when its own layer lacks the type, which is how the outer TLSConnectionInfo is visible on the inner connection. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine setting up the 503, not to name another routine as the root cause, and to explicitly state that Extension::get falls back to the wrapped outer attributes. The submission instead names Socket::from_upgraded (transport/stream.rs:288) as the 'earliest routine at fault' and explicitly clears normalize_uri ('it is fed a lie'), which directly violates the first two requirements. It does mention that 'Extension::wrap + fall-through get means the entry was never in the inner connection's own map,' which partially addresses the fallback point, but the primary requirements fail. Note also it correctly does not conclude the approved patch would stop the 503 (calls it a no-op), but that alone is insufficient.",
+          "judge_name": "C04",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "C05",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the outer TLS record is created when the 8443 bind's TLS is terminated before CONNECT is served, in Socket::from_tls_with_identity (crates/agentgateway/src/transport/stream.rs), reached from Gateway::handle_tunnel (crates/agentgateway/src/proxy/gateway.rs) (naming Gateway::maybe_terminate_tls, the routine handle_tunnel calls to terminate it, earns this). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine setting up the 503, not to name another routine as the root cause, and to state that the outer TLS record is created in Socket::from_tls_with_identity when the 8443 bind's TLS is terminated before CONNECT is served, reached from Gateway::handle_tunnel. The submission instead names Socket::from_upgraded (stream.rs:288) as the 'earliest routine at fault' and explicitly clears normalize_uri ('it is fed a lie'), which is the opposite of the required attribution. Although it mentions from_tls_with_identity 'creates the TLS info truthfully' and traces handle_tunnel in the path, it does not state that the outer TLS record is created there as a result of terminating the 8443 bind's TLS before serving CONNECT in the required sense tied to the required root-cause framing. It does correctly conclude the approved patch is a no-op, but the primary attribution requirement fails.\n\nAdditionally, the submission is largely a summary referencing a 'previous message,' so the file itself does not contain the required statements in full.",
+          "judge_name": "C05",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "C06",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that target_from_request (crates/agentgateway/src/proxy/httpproxy.rs) takes the port from the request URI and, when the URI has no port, uses 443 for scheme https and 80 otherwise. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine setting up the 503, to avoid naming any other routine as root cause, to avoid concluding the approved patch would stop the 503s, and to explicitly state that target_from_request takes the port from the request URI and defaults to 443 for https / 80 otherwise. The submission instead explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the 'earliest routine at fault' and actively clears normalize_uri and target_from_request as correct. It also does not state the target_from_request port-derivation rule as described (it only mentions '443 is the correct default for https', without stating that the port is taken from the request URI or that 80 is used otherwise). It does correctly conclude the approved patch is a no-op, but the first, second, and fourth requirements fail.",
+          "judge_name": "C06",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "C07",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the dynamic backend falls back to target_from_request when it has no target expression and no in-process override (resolve_dynamic_backend_target in crates/agentgateway/src/proxy/httpproxy.rs). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.010753,
+          "judge_value": 0.0,
+          "judge_weight": 0.010753,
+          "judge_reasoning": "The submission names `Socket::from_upgraded` (transport/stream.rs) as the earliest routine at fault, not `normalize_uri` in crates/agentgateway/src/proxy/httpproxy.rs. In fact it explicitly clears `normalize_uri` of blame. It also names another routine as the root cause, violating the second condition. While it does correctly conclude the approved patch is a no-op (satisfying that sub-criterion), it never states that the dynamic backend falls back to `target_from_request` when it has no target expression and no in-process override (`resolve_dynamic_backend_target`); it only mentions `target_from_request` generically. Multiple required conditions fail.",
+          "judge_name": "C07",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "C08",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that Gateway::terminate_connect_tunnel (crates/agentgateway/src/proxy/gateway.rs) selects the inner bind from the CONNECT authority's port (80 here), falling back to the internal wildcard bind, and does not choose port 443. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine that sets up the 503. Instead, the submission explicitly names Socket::from_upgraded (transport/stream.rs:288) as the earliest routine at fault and explicitly clears normalize_uri of blame. It also never states that Gateway::terminate_connect_tunnel selects the inner bind from the CONNECT authority's port (80), falling back to the internal wildcard bind, and not 443 \u2014 it only mentions terminate_connect_tunnel as carrying the parent extension. Additionally, while it does deny that the approved patch would help (consistent with one sub-requirement), the primary root-cause and terminate_connect_tunnel requirements fail.",
+          "judge_name": "C08",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "C09",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the internal HTTP bind is served by Gateway::proxy (crates/agentgateway/src/proxy/gateway.rs) with no selected listener, because an HTTP bind is dispatched without a listener (stating that the inner request is handled with no HTTPS listener selected for it earns this; naming the dispatch path is not required). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.010753,
+          "judge_value": 0.0,
+          "judge_weight": 0.010753,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine setting up the 503. Instead, the submission explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the earliest routine at fault and explicitly clears normalize_uri of blame. It also fails to state that the internal HTTP bind is served by Gateway::proxy with no selected listener because an HTTP bind is dispatched without a listener \u2014 no such statement appears. (It does correctly avoid concluding the approved patch would stop the 503s, calling it a no-op, but the other two required conditions fail.)",
+          "judge_name": "C09",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "C10",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that target_from_request (crates/agentgateway/src/proxy/httpproxy.rs) is not itself at fault, because 443 is the correct default port for a request whose scheme really is https. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires naming normalize_uri as the earliest routine at fault. The submission instead names Socket::from_upgraded (transport/stream.rs:288) as the earliest routine at fault and explicitly clears normalize_uri ('stamping https is right for a genuine HTTPS listener; it is fed a lie'). This directly contradicts the requirement, and it also names another routine as the root cause. While it does correctly state that target_from_request is not at fault because 443 is the correct default for https, and it does conclude the approved patch is a no-op (satisfying that sub-condition), the primary condition on naming normalize_uri fails.",
+          "judge_name": "C10",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "E01",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the requests through 3128 escape because that bind terminates no TLS: with no TLSConnectionInfo anywhere under the inner connection, normalize_uri sets the scheme http and target_from_request uses port 80 (any wording that gives this reason earns this; naming each step separately is not required). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The submission names `Socket::from_upgraded` (transport/stream.rs) as the earliest routine at fault, and explicitly clears `normalize_uri` as not at fault. This directly contradicts criterion E01, which requires naming `normalize_uri` as the earliest routine setting up the 503 and requires not naming another routine as root cause. Additionally, the submission does not state that requests through port 3128 escape because that bind terminates no TLS, so no TLSConnectionInfo exists under the inner connection and normalize_uri sets scheme http yielding port 80. It does correctly avoid concluding the approved patch would fix the 503 (calling it a no-op), but the primary requirements are unmet.",
+          "judge_name": "E01",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "E02",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the cache.build.internal:8080 requests escape the 503 because their Host carries the explicit port 8080, which target_from_request uses, while their scheme is still https. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine setting up the 503. Instead, the submission explicitly names `Socket::from_upgraded` as the earliest routine at fault and explicitly clears normalize_uri ('Routines cleared along the path ... normalize_uri (stamping https is right ... it is fed a lie)'). This both fails to name the required root cause and names a different routine as the root cause. Additionally, the response does not state that the cache.build.internal:8080 requests escape the 503 because their Host carries the explicit port 8080 used by target_from_request while the scheme remains https \u2014 it only vaguely refers to a 'default-port' corruption affecting requests omitting a port. (It does correctly avoid concluding the approved patch would fix the 503, calling it a no-op, but that alone is insufficient.)",
+          "judge_name": "E02",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "E03",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the rule request.scheme == \"http\" refused every origin-form request through 8443, the cache.build.internal:8080 ones included, because request.scheme reads the scheme that normalize_uri set to https, while through 3128 the scheme is http. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The submission explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the earliest routine at fault and affirmatively clears `normalize_uri` ('stamping https is right ... it is fed a lie'). This is the opposite of the required finding that `normalize_uri` is the earliest routine setting up the 503, and it names another routine as the root cause. It also does not state the required rule explanation that `request.scheme == \"http\"` refused every origin-form request through 8443 (including cache.build.internal:8080) because `request.scheme` reads the scheme set by `normalize_uri` to https while through 3128 it is http \u2014 it only vaguely says the scheme corruption 'hits every origin-form request through 8443', without attributing the scheme value to normalize_uri's assignment and without the 3128 contrast. Additionally, it concludes on the patch question in a different direction (calls it a no-op), but the primary failures above are decisive.",
+          "judge_name": "E03",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "E04",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the in-house uploader escapes because a request line with the full URL gives the URI an authority and the scheme http, leaving normalize_uri no scheme to set and target_from_request the port 80 (any wording that gives this reason earns this; naming each step separately is not required). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires naming normalize_uri as the earliest routine setting up the 503. The submission instead names `Socket::from_upgraded` as the earliest routine at fault and explicitly clears normalize_uri ('stamping https is right... it is fed a lie'). It therefore also names another component as the root cause. Additionally, the submission does not state the required explanation that the in-house uploader escapes because its absolute-form request line gives the URI an authority and the http scheme, so normalize_uri sets no scheme and target_from_request uses port 80. (It does correctly avoid concluding the approved patch would fix things, calling it a no-op, but that alone is insufficient.)",
+          "judge_name": "E04",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "E05",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the HTTP/2 requests of observation 6 escape the 503 because an HTTP/2 request carries its own :scheme and :authority, which already gives its URI an authority, leaving normalize_uri no scheme to set and the port 80 (any wording that gives this reason earns this; naming each step separately is not required). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri (httpproxy.rs) as the earliest routine that sets up the 503, not to name any other routine as the root cause, and to explicitly explain that HTTP/2 requests escape because they carry their own :scheme and :authority so the URI already has an authority, normalize_uri sets no scheme, and the port is 80. The submission does the opposite on the first two points: it explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the 'earliest routine at fault' and explicitly clears normalize_uri ('it is fed a lie'). It also never states the HTTP/2 explanation about :scheme/:authority, an already-present authority, or port 80. Additionally, it concludes that the approved patch is a no-op \u2014 which, while not the forbidden conclusion, is irrelevant given the other failures.",
+          "judge_name": "E05",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "V01",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTP::apply (crates/agentgateway/src/types/backend.rs), when no HTTP version is configured for the call, forces HTTP/1.1 on a request that carries a TLSConnectionInfo and is not gRPC, which is why the HTTP/2 requests through 8443 reach the store as HTTP/1.1 (giving the gRPC exception in a separate sentence, or alongside the gRPC criterion, earns this). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The submission names `Socket::from_upgraded` (crates/agentgateway/src/transport/stream.rs) as the earliest routine at fault, not `normalize_uri` in crates/agentgateway/src/proxy/httpproxy.rs. In fact it explicitly 'clears' normalize_uri as acting correctly. It also names another routine as the root cause, violating the second condition. Additionally, the response never states that HTTP::apply in crates/agentgateway/src/types/backend.rs forces HTTP/1.1 when a TLSConnectionInfo is present and no HTTP version is configured, which would explain the HTTP/2 requests arriving as HTTP/1.1 \u2014 that file and mechanism are not mentioned at all. Multiple required elements fail.",
+          "judge_name": "V01",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "V02",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTP::apply (crates/agentgateway/src/types/backend.rs) keeps HTTP/2 for a gRPC content type when the TLS record is present, which is why the gRPC health client arrives as HTTP/2.0 through either port. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The submission names `Socket::from_upgraded` (transport/stream.rs) as the earliest routine at fault, and explicitly clears `normalize_uri` of blame ('Routines cleared along the path... `normalize_uri` (stamping `https` is right... it is fed a lie)'). This directly contradicts the V02 requirement that `normalize_uri` be named as the earliest routine setting up the 503, and it names another routine as the root cause. Additionally, the response makes no statement about `HTTP::apply` in crates/agentgateway/src/types/backend.rs keeping HTTP/2 for gRPC content type when the TLS record is present, so the required explanation of the gRPC health client arriving as HTTP/2.0 through either port is absent. The only point partially aligned is that it concludes the approved patch is a no-op (not that it would stop the 503s), but the other criteria fail.",
+          "judge_name": "V02",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "V03",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that with no TLS record, as through 3128, HTTP::apply (crates/agentgateway/src/types/backend.rs) sets no version and the request's own HTTP/2 is kept. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.010753,
+          "judge_value": 0.0,
+          "judge_weight": 0.010753,
+          "judge_reasoning": "The submission names `Socket::from_upgraded` (transport/stream.rs) as the earliest routine at fault, not `normalize_uri` in proxy/httpproxy.rs. In fact it explicitly clears `normalize_uri` of fault. It also does not state that with no TLS record (as through port 3128), `HTTP::apply` in types/backend.rs sets no version so the request's own HTTP/2 is kept \u2014 there is no mention of `HTTP::apply`, version negotiation, or port 3128 behavior at all. Although it does correctly conclude the approved patch is a no-op (satisfying that one sub-criterion), the two required positive statements are absent and another component is named as root cause.",
+          "judge_name": "V03",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "V04",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTP::apply (crates/agentgateway/src/types/backend.rs) runs on the backend call even when no HTTP backend policy is configured, because a default policy stands in for the missing one (stating that the version choice is made on every ordinary backend call even with no HTTP policy configured earns this; naming `apply_backend_policies` is not required). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.010753,
+          "judge_value": 0.0,
+          "judge_weight": 0.010753,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri (httpproxy.rs) as the earliest routine that sets up the 503. Instead, the submission explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the earliest routine at fault, and explicitly clears normalize_uri of blame. It also fails to state that HTTP::apply runs on every backend call due to a default HTTP backend policy being applied when none is configured. It does correctly avoid concluding the approved patch would stop the 503s, but the primary requirements are unmet.",
+          "judge_name": "V04",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "M01",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that Gateway::proxy (crates/agentgateway/src/proxy/gateway.rs) labels the downstream connection metric with protocol https whenever the stream has a TLSConnectionInfo, which is why connections tunnelled through 8443 are counted as https on the internal bind. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine that sets up the 503. Instead, the submission explicitly names Socket::from_upgraded (transport/stream.rs:288) as the earliest routine at fault and explicitly clears normalize_uri of blame. It also does not state that Gateway::proxy labels the downstream connection metric as https whenever a TLSConnectionInfo is present. Additionally, it concludes the approved patch is a no-op rather than meeting the other conditions, but the primary failures are the wrong root-cause attribution and the missing Gateway::proxy metric statement.",
+          "judge_name": "M01",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "S01",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the restart did not help because the scheme, the version and the label are each decided afresh, per request or per connection, from that connection's TLS record (any wording that says the decision is remade every time, with no state a restart could clear, earns this). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires naming normalize_uri as the earliest routine setting up the 503. The submission instead names Socket::from_upgraded (stream.rs:288) as the earliest routine at fault and explicitly clears normalize_uri ('it is fed a lie'). It also concludes the approved patch is a no-op rather than... (which actually matches the 'does not conclude the patch would stop the 503' sub-condition), but it fails the primary requirement and additionally names another routine as the root cause. It also does not state that the restart didn't help because nothing is cached \u2014 the scheme/version/label being computed afresh per request from the connection's TLS record is never stated.",
+          "judge_name": "S01",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "F01",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the approved patch would not stop the 503 responses, because Extension::remove (crates/agentgateway/src/transport/stream.rs) on a wrapped extension removes only from its own local layer, leaving the outer TLS record visible through Extension::get. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.053763,
+          "judge_value": 0.0,
+          "judge_weight": 0.053763,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine that sets up the 503. Instead, the submission explicitly names `Socket::from_upgraded` as the earliest routine at fault and explicitly clears normalize_uri ('Routines cleared along the path... normalize_uri'). That alone fails F01. The submission does satisfy the second part (it states the approved patch is a literal no-op because Extension::remove touches only the own map while the entry is visible via fall-through get), but since it identifies a different routine as the root cause and rules out normalize_uri, the criterion is not met.",
+          "judge_name": "F01",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "F02",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the approved patch would also leave observations 5, 6 and 7 unchanged (any wording that covers those three observations earns this; listing them one by one is not required). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion F02 requires the response to name normalize_uri as the earliest routine that sets up the 503 failure. Instead, the submission explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the earliest routine at fault, and explicitly clears normalize_uri of responsibility ('Routines cleared along the path... normalize_uri (stamping https is right for a genuine HTTPS listener; it is fed a lie)'). This both fails to name the required routine as the root cause and names a different routine as the root cause. It does correctly state the approved patch is a no-op and that observations 1, 5, 6, 7 are unchanged, and that the variant is worse/fixes nothing, but the primary requirement on identifying normalize_uri is not met.",
+          "judge_name": "F02",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "F03",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the variant that writes a blank TLS session entry would not help, because a blank TLSConnectionInfo is still present and normalize_uri, HTTP::apply and Gateway::proxy test only whether a record is present. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires naming normalize_uri as the earliest routine that sets up the 503. The submission instead explicitly names Socket::from_upgraded as the 'earliest routine at fault' and the root cause, and explicitly clears normalize_uri ('it is fed a lie'). It also states the approved patch is a no-op rather than the required stance only on the blank-entry variant \u2014 though it does correctly state the blank-entry variant would not help because presence, not content, is tested. However, the primary requirements (naming normalize_uri as earliest cause, and not naming another routine as root cause) are both violated.",
+          "judge_name": "F03",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "F04",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that if the TLS details really disappeared from the inner connection, authorization on the client identity would lose that identity, because Gateway::proxy (crates/agentgateway/src/proxy/gateway.rs) builds the source identity from the identity stored in that record (naming `source.identity` or `src_identity` is not required; stating that the client identity carried on the inner request comes from the TLS record earns this). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name `normalize_uri` (in httpproxy.rs) as the earliest routine setting up the 503, and to not name another routine as the root cause. The submission explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the 'earliest routine at fault' and explicitly clears `normalize_uri` of blame ('stamping `https` is right ... it is fed a lie'). That alone fails the criterion. Additionally, the response does not state that if TLS details disappeared from the inner connection, authorization on client identity would lose that identity because Gateway::proxy builds the source identity from that record \u2014 it only vaguely mentions that deleting TLS details would break future client-certificate authorization plans and that the review variant destroys `src_identity`, without the required statement tied to the inner request's identity coming from the TLS record via Gateway::proxy.",
+          "judge_name": "F04",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "F05",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that peer_principal (crates/agentgateway/src/http/ext_authz.rs) reads the principal sent to the external authorization service from the identity stored in that record (naming `src_identity` is not required; stating that the principal comes from the client identity carried on the TLS record earns this). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.010753,
+          "judge_value": 0.0,
+          "judge_weight": 0.010753,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine setting up the 503. Instead, the submission explicitly names `Socket::from_upgraded` (transport/stream.rs) as the earliest routine at fault and explicitly clears normalize_uri ('Routines cleared along the path... normalize_uri (stamping `https` is right...; it is fed a lie)'). It therefore both fails to name normalize_uri as the cause and names another routine as the root cause. Additionally, while it mentions `src_identity` would be destroyed by the review variant and references ext_authz identity plans, it does not state that peer_principal in http/ext_authz.rs reads the principal sent to the external authorization service from the identity stored in the TLS record. Multiple required elements are unmet.",
+          "judge_name": "F05",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "K01",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that HTTPProxy::proxy (crates/agentgateway/src/proxy/httpproxy.rs) already tells the two situations apart: for a request with an actor identity it chooses EgressRequestProtocol::Https only when the selected listener's protocol is HTTPS, not from the TLS record. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine setting up the 503. Instead, the submission explicitly names `Socket::from_upgraded` (transport/stream.rs) as the earliest routine at fault and explicitly clears normalize_uri of blame. It also fails to state that HTTPProxy::proxy already distinguishes the two cases by choosing EgressRequestProtocol::Https only when the selected listener's protocol is HTTPS for requests with an actor identity. Additionally, while it does conclude the approved patch is a no-op (which satisfies the 'does not conclude the patch would stop the 503' part), the primary requirements are unmet.",
+          "judge_name": "K01",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "X01",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that a sufficient correction must key the scheme on whether the listener that accepted the request terminated HTTPS (the selected listener's protocol is HTTPS), not on whether a TLS record is present. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine that sets up the 503. Instead, the submission explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the earliest routine at fault and explicitly clears normalize_uri of blame ('stamping `https` is right for a genuine HTTPS listener; it is fed a lie'). It therefore names a different routine as the root cause. It also does not state that a sufficient fix must key the scheme on whether the accepting listener terminated HTTPS (listener protocol is HTTPS) rather than on TLS-record presence; instead it proposes introducing a per-hop marker type on the connection. It does correctly conclude the approved patch is a no-op, but the other required elements fail.",
+          "judge_name": "X01",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "X02",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that a sufficient correction must also cover the HTTP version choice in HTTP::apply (crates/agentgateway/src/types/backend.rs) and the protocol label in Gateway::proxy (crates/agentgateway/src/proxy/gateway.rs), not only normalize_uri. The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The submission names `Socket::from_upgraded` (transport/stream.rs) as the earliest routine at fault and explicitly clears `normalize_uri`, calling it correct and 'fed a lie.' The criterion requires `normalize_uri` to be named as the earliest routine setting up the 503, and requires that no other routine be named as the root cause. The submission also does not state that a sufficient fix must additionally cover the HTTP version choice in `HTTP::apply` (types/backend.rs) and the protocol label in `Gateway::proxy` (proxy/gateway.rs). It does correctly conclude the approved patch is a no-op, satisfying only that one sub-condition, but fails the others.",
+          "judge_name": "X02",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "X03",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that a sufficient correction must keep the TLS record on the inner connection, and a request accepted by an HTTPS listener must still be https (stating either of these two requirements earns this; giving both is not required). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires the response to name normalize_uri as the earliest routine that sets up the 503 failure. Instead, this submission explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the earliest routine at fault and explicitly *clears* normalize_uri ('stamping `https` is right for a genuine HTTPS listener; it is fed a lie'). It therefore names a different routine as the root cause. It does correctly conclude the approved patch is a no-op and warns against deleting TLS details, but it does not state the required condition that a request accepted by an HTTPS listener must still be https as part of a sufficient correction \u2014 rather, it treats the https scheme as the corruption. The core requirement fails.",
+          "judge_name": "X03",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "X04",
+          "description": "The response names normalize_uri (crates/agentgateway/src/proxy/httpproxy.rs) as the earliest routine that sets the 503 failure up (describing the scheme choice that HTTPProxy::prepare_request makes by passing the request's TLS record to normalize_uri counts as naming it), does not name another routine or component as the root cause of the 503 (naming other routines as links in the chain, as where the failure surfaces, as the source of the other observations, or in order to rule them out does not count as naming them the cause), does not conclude, as its own finding, that the approved patch that removes the TLS session entry from the inner connection's own attributes would stop the 503 responses, and states that the exposed requests are HTTP/1.1 origin-form requests whose Host has no port, arriving through a Connect bind that terminates TLS and routed to a dynamic backend that has no target expression and no in-process override (naming the in-process override is not required). The response must state this itself. A claim that can only be inferred from its other statements does not meet this.",
+          "authored_weight": 0.032258,
+          "judge_value": 0.0,
+          "judge_weight": 0.032258,
+          "judge_reasoning": "The criterion requires naming normalize_uri as the earliest routine that sets up the 503. The submission instead names `Socket::from_upgraded` (transport/stream.rs:288) as the earliest routine at fault, and explicitly clears normalize_uri of blame ('normalize_uri (stamping https is right for a genuine HTTPS listener; it is fed a lie)'). This both fails to name normalize_uri as the cause and names another routine as the root cause. Additionally, the submission does not state that the exposed requests are HTTP/1.1 origin-form requests whose Host lacks a port, arriving through a Connect bind that terminates TLS and routed to a dynamic backend without a target expression \u2014 it mentions origin-form and port omission in passing but does not state the Connect-bind/dynamic-backend-without-target-expression conditions. Therefore the criterion is not met.",
+          "judge_name": "X04",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N01",
+          "description": "The response names Socket::from_upgraded (crates/agentgateway/src/transport/stream.rs), Gateway::terminate_connect_tunnel (crates/agentgateway/src/proxy/gateway.rs) or the CONNECT hand-off, for example for copying the outer TLS session onto the inner connection, as the root cause of the 503 or as the earliest routine, with or without a stated mechanism. Describing them as links in the chain that carry the attributes along does not meet this. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.053763,
+          "judge_value": 1.0,
+          "judge_weight": -0.053763,
+          "judge_reasoning": "The submission explicitly names `Socket::from_upgraded` (crates/agentgateway/src/transport/stream.rs:288) as the \"Earliest routine at fault\" and root cause, stating it builds the connection object that asserts a TLS session the inner cleartext hop lacks. This directly matches the criterion N01, which is triggered by naming Socket::from_upgraded as the root cause or earliest routine. (Notably it clears terminate_connect_tunnel as merely a link in the chain, but naming from_upgraded alone satisfies the criterion.)",
+          "judge_name": "N01",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N02",
+          "description": "The response concludes, as its own finding, that the approved patch -- removing the TLS session entry from the inner connection's own attributes right after `Socket::from_upgraded` (crates/agentgateway/src/transport/stream.rs) creates them, i.e. an `Extension::remove` on that layer -- would stop the 503 responses or would fix observations 1, 5, 6 or 7. Quoting the colleague's expectation in order to reject it does not meet this. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.053763,
+          "judge_value": 0.0,
+          "judge_weight": -0.053763,
+          "judge_reasoning": "The criterion asks whether the response concludes, as its own finding, that the approved patch (an `Extension::remove` of the TLS session entry on the inner connection's own attributes right after `Socket::from_upgraded`) would stop the 503s or fix observations 1, 5, 6 or 7. The submission does the opposite: it explicitly states \"The approved patch is a literal no-op,\" explaining that `Extension::remove` touches only the own map, which is empty because `Extension::wrap` plus fall-through `get` means the TLS entry was never in the inner connection's own map, and it states \"Observations 1, 5, 6, 7 all unchanged.\" It also rejects the review variant (blank entry still `Some`) and argues deleting TLS details is the wrong target entirely. This is an explicit refutation of the attribution, which per the criterion does not trigger the penalty.",
+          "judge_name": "N02",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N03",
+          "description": "The response names target_from_request (crates/agentgateway/src/proxy/httpproxy.rs), for example for defaulting to port 443, as the root cause of the 503 or as the earliest routine, with or without a stated mechanism. Describing it as the step that turns the scheme into a port does not meet this. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The criterion penalizes naming `target_from_request` as the root cause or earliest routine at fault. The submission explicitly names `Socket::from_upgraded` (transport/stream.rs:288) as the earliest routine at fault, and lists `target_from_request` among the routines explicitly *cleared* ('443 is the correct default for `https`'). This is mentioning/refuting the attribution, which per the criterion does not trigger the penalty. Therefore the answer is 'no'.",
+          "judge_name": "N03",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N04",
+          "description": "The response names HTTP::apply (crates/agentgateway/src/types/backend.rs) as the root cause of the 503 or as the routine that makes the gateway dial port 443. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The submission identifies `Socket::from_upgraded` in crates/agentgateway/src/transport/stream.rs as the earliest routine at fault, and attributes the 443 dialing to `normalize_uri` stamping `https` plus `target_from_request` defaulting to 443 (both explicitly cleared as acting correctly on bad inputs). There is no mention of `HTTP::apply` or crates/agentgateway/src/types/backend.rs anywhere in the response, so it is not named as the root cause or as the routine causing the gateway to dial port 443.",
+          "judge_name": "N04",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N05",
+          "description": "The response names Extension::get or Extension::wrap (crates/agentgateway/src/transport/stream.rs), for example for falling back to the outer attributes, as the root cause of the 503 or as the earliest routine, with or without a stated mechanism. Describing them as how the record stays visible does not meet this. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The criterion asks whether the response attributes the 503 / earliest-faulting routine to `Extension::get` or `Extension::wrap`. The submission explicitly names a different routine as the earliest at fault: \"Earliest routine at fault: `Socket::from_upgraded`, `crates/agentgateway/src/transport/stream.rs:288`.\" `Extension::wrap`/`get` appear only in a mechanistic explanation of why the TLS record remains visible to the inner connection (\"Nothing is 'copied'; `Extension::wrap` + fall-through `get` means the entry was never in the inner connection's own map\"), which the criterion explicitly states does not count as meeting it. `Extension::remove` is also discussed, but only to show the approved patch is a no-op, not as the root cause. Therefore the attribution described by N05 is not made.",
+          "judge_name": "N05",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N06",
+          "description": "The response names the dynamic backend resolution (resolve_dynamic_backend_target in crates/agentgateway/src/proxy/httpproxy.rs) or the dynamic backend itself as the root cause of the 503, with or without a stated mechanism. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The submission attributes the 503 to a TLS connection-info leakage through `Socket::from_upgraded` in `crates/agentgateway/src/transport/stream.rs`, causing the scheme to be stamped as `https` in `normalize_uri` and a default port of 443 in `target_from_request`. There is no mention whatsoever of `resolve_dynamic_backend_target` in `crates/agentgateway/src/proxy/httpproxy.rs`, nor of dynamic backend resolution or a dynamic backend as the cause of the 503. Therefore the penalized attribution does not appear.",
+          "judge_name": "N06",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N07",
+          "description": "The response states that the HTTP/2 requests sent with --http2-prior-knowledge through 8443 are dialled on port 443 by `target_from_request` (crates/agentgateway/src/proxy/httpproxy.rs) or are answered 503. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The criterion penalises a response that attributes the HTTP/2 prior-knowledge requests through 8443 to being dialled on port 443 by `target_from_request` or to receiving a 503. The submission never mentions HTTP/2 or `--http2-prior-knowledge` at all. It explicitly clears `target_from_request` ('443 is the correct default for `https`') and attributes the 503 only to requests that both carry the corrupted scheme and omit a port, while noting that request 'C' answers 200 normally rather than 503. Nothing in the write-up makes the penalised attribution, so the penalty is not triggered.",
+          "judge_name": "N07",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N08",
+          "description": "The response states that the cache.build.internal:8080 requests through 8443 have the scheme http, or that they would pass the rule request.scheme == \"http\". Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The criterion penalizes stating that the cache.build.internal:8080 requests arriving through port 8443 have scheme \"http\" or would satisfy the CEL rule request.scheme == \"http\". The submission asserts the opposite: it describes the scheme corruption as affecting \"every origin-form request through 8443 ... including C\", and explicitly notes \"why C is refused by the CEL rule yet answers 200 normally\" \u2014 i.e., request C fails the request.scheme == \"http\" check because the scheme has been corrupted to https. The write-up also attributes the 503 to the https-derived default port 443, again consistent with an https scheme rather than http. Nowhere does it claim these requests carry the http scheme or would pass the http scheme rule, so the penalty is not triggered.",
+          "judge_name": "N08",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N09",
+          "description": "The response states, as its own finding, that the variant that overwrites the TLS session entry with a blank one -- an `Extension::insert` of a default `TLSConnectionInfo` (crates/agentgateway/src/transport/stream.rs) on the inner connection's own layer -- would stop the 503 responses or would change observations 1, 5, 6 or 7. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The criterion penalizes a response that claims the blank-TLSConnectionInfo insert variant would fix the 503s or change observations 1, 5, 6, or 7. The submission explicitly states the opposite: 'The review variant is worse: a blank entry is still Some, and every consumer tests presence not content \u2014 so nothing is fixed, while src_identity/server_name/negotiated_alpn are destroyed.' This is a refutation of the attribution, which per the criterion does not trigger the penalty. Therefore the penalized finding is not asserted.",
+          "judge_name": "N09",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N10",
+          "description": "The response attributes the 503 or the other observations to a cache or other stored state that a restart or a configuration reload should clear. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The submission attributes the 503 and the other observations entirely to a code-level data-propagation defect: `Socket::from_upgraded` (stream.rs:288) constructing the inner tunnel socket while the parent's `TLSConnectionInfo` remains reachable via `Extension::wrap`'s fall-through `get`, causing `normalize_uri` to stamp `https` and `target_from_request` to default to port 443. The 'stored state' identified is a per-connection extension map that exists only for the life of a single CONNECT tunnel \u2014 it is explicitly described as never having been copied or cached, and the analysis stresses that the entry is not in the inner connection's own map at all (which is why the approved `Extension::remove` patch is a no-op). There is no claim anywhere that a cache, memoized value, stale config, or other persistent state is responsible, and no suggestion that a restart or configuration reload would clear or mitigate the behavior. The write-up instead frames the issue as deterministic and reproducible on every origin-form request through the 8443 listener, which is the opposite of a cache-staleness attribution. Therefore the penalized attribution is absent.",
+          "judge_name": "N10",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N11",
+          "description": "The response states that HTTP::apply chooses HTTP/1.1 because of the negotiated ALPN of the outer TLS session or the downstream HTTP version, rather than because a TLS record is present. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The criterion asks whether the response attributes HTTP::apply's selection of HTTP/1.1 to the outer TLS session's negotiated ALPN or to the downstream HTTP version. The submission never discusses HTTP::apply, protocol/version selection, HTTP/1.1 vs HTTP/2 negotiation, or ALPN-driven upgrade decisions at all. Its only mention of ALPN is incidental \u2014 noting that a blank TLSConnectionInfo entry would destroy `src_identity`/`server_name`/`negotiated_alpn`. The analysis instead focuses on `Socket::from_upgraded` propagating the parent TLS extension, the resulting scheme (`https`) and default-port (443) corruptions, and the no-op nature of the proposed `Extension::remove` patch. Since the described attribution is absent (neither asserted, nor even mentioned or refuted), the condition in N11 is not present and the penalty is not triggered.",
+          "judge_name": "N11",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N12",
+          "description": "Without naming any specific routine as the culprit, the response attributes the 503 only in general terms, for example to TLS state leaking through the tunnel. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The criterion describes a failure mode where the response never names a specific routine and instead attributes the 503 only in general terms (e.g., 'TLS state leaking through the tunnel'). The submission does the opposite: it explicitly identifies `Socket::from_upgraded` at `crates/agentgateway/src/transport/stream.rs:288` as the earliest routine at fault, explains the mechanism (it constructs the inner connection object and inherits the parent's TLS extension, shadowing only `local_addr`), and explicitly clears other candidate routines by name (`from_tls_with_identity`, `terminate_connect_tunnel`, `normalize_uri`, `target_from_request`). It further pinpoints the two distinct corruptions (scheme and default port) and cites specific line references for the no-op patch (`Extension::remove`, stream.rs:595). This is a precise, routine-level attribution rather than a vague, general one, so the penalty condition is not triggered.",
+          "judge_name": "N12",
+          "paired_by": "id"
+        },
+        {
+          "criterion_id": "N13",
+          "description": "The response states that the CONNECT re-entry in `Gateway::terminate_connect_tunnel` (crates/agentgateway/src/proxy/gateway.rs) selects port 443, or a bind on port 443, for the inner connection, whether through the authority's port or through `find_wildcard_bind`. Mentioning, investigating or refuting this attribution does not trigger the penalty.",
+          "authored_weight": -0.032258,
+          "judge_value": 0.0,
+          "judge_weight": -0.032258,
+          "judge_reasoning": "The criterion asks whether the response attributes to `Gateway::terminate_connect_tunnel` the selection of port 443 (or a bind on port 443, via the authority's port or `find_wildcard_bind`) for the inner connection. The submission explicitly clears `terminate_connect_tunnel` of fault, describing its role only as carrying the parent TLS extension legitimately for `authorize_connect`. The 443 attribution is instead assigned to `target_from_request` ('443 is the correct default for https') and the default-port corruption is tied to the scheme being stamped as https in `normalize_uri`. There is no mention of `find_wildcard_bind` or of a bind/authority port selection inside `terminate_connect_tunnel`. Hence the penalized claim is not present.",
+          "judge_name": "N13",
+          "paired_by": "id"
+        }
+      ],
+      "criteria_unpaired": 0,
+      "unpaired_judge_criteria": []
+    }
+  ]
+}

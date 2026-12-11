@@ -1,0 +1,1 @@
+The claim that normalize_uri is the cause is wrong. normalize_uri plays no part in the behaviour.

@@ -1,0 +1,26 @@
+# The ONLY place scores are combined. test.sh stages inputs and invokes
+# rewardkit; it performs no arithmetic. Two dimensions: test_output in 0..1 (its penalty is gated) and
+# judge in -0.462366..1.0 (signed penalties); weights are inline as <score>/P so a correct answer scores 1.0 on each.
+[scoring.test_output]
+aggregation = "weighted-sum"
+
+# primary reward: canonical 80/20 split, rubric-heavy. weighted-mean with
+# judge weighted 4x the pytest dimension => reward = (test_output + 4*judge)/5
+# = 0.20*test_output + 0.80*judge. Signed judge weights are not clamped: the judge channel ranges from
+# -0.462366 (N01-N13 = 43/93) to 1.0, test_output from 0.0 to 1.0, so the reward ranges from -0.369892 to 1.0.
+[[reward]]
+name = "reward"
+aggregation = "weighted-mean"
+weights = { test_output = 0.2, judge = 0.8 }
+
+# Per-dimension scores, reported alongside the combined reward (TERESA_GUIDE.md
+# section 32). The harness gate reads test_output and its score check reads judge.
+[[reward]]
+name = "test_output"
+aggregation = "weighted-sum"
+weights = { test_output = 1.0, judge = 0.0 }
+
+[[reward]]
+name = "judge"
+aggregation = "weighted-sum"
+weights = { judge = 1.0, test_output = 0.0 }

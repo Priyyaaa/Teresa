@@ -1,0 +1,336 @@
+{
+  "reward": {
+    "aggregation": "weighted-mean",
+    "components": [
+      {
+        "name": "test_output",
+        "weight": 0.2,
+        "detail": {
+          "score": 0.9714285714285714,
+          "criteria": [
+            {
+              "name": "normalize",
+              "weight": 0.14285714285714285,
+              "value": 1.0
+            },
+            {
+              "name": "prepare",
+              "weight": 0.08571428571428572,
+              "value": 1.0
+            },
+            {
+              "name": "http_proxy",
+              "weight": 0.08571428571428572,
+              "value": 1.0
+            },
+            {
+              "name": "target",
+              "weight": 0.08571428571428572,
+              "value": 1.0
+            },
+            {
+              "name": "upgraded",
+              "weight": 0.08571428571428572,
+              "value": 1.0
+            },
+            {
+              "name": "ext_get",
+              "weight": 0.08571428571428572,
+              "value": 1.0
+            },
+            {
+              "name": "ext_remove",
+              "weight": 0.08571428571428572,
+              "value": 1.0
+            },
+            {
+              "name": "http_apply",
+              "weight": 0.08571428571428572,
+              "value": 1.0
+            },
+            {
+              "name": "gw_proxy",
+              "weight": 0.08571428571428572,
+              "value": 1.0
+            },
+            {
+              "name": "connect",
+              "weight": 0.02857142857142857,
+              "value": 1.0
+            },
+            {
+              "name": "tls_ident",
+              "weight": 0.02857142857142857,
+              "value": 1.0
+            },
+            {
+              "name": "dyn_target",
+              "weight": 0.02857142857142857,
+              "value": 1.0
+            },
+            {
+              "name": "tunnel",
+              "weight": 0.02857142857142857,
+              "value": 1.0
+            },
+            {
+              "name": "principal",
+              "weight": 0.02857142857142857,
+              "value": 1.0
+            },
+            {
+              "name": "answer_grounded",
+              "weight": 0.02857142857142857,
+              "value": 0.0
+            },
+            {
+              "name": "modified_code_penalty",
+              "weight": -0.14285714285714285,
+              "value": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "name": "judge",
+        "weight": 0.8,
+        "detail": {
+          "score": -0.086021,
+          "criteria": [
+            {
+              "name": "R01",
+              "weight": 0.053763,
+              "value": 0.0
+            },
+            {
+              "name": "R02",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "C01",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "C02",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "C03",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "C04",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "C05",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "C06",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "C07",
+              "weight": 0.010753,
+              "value": 0.0
+            },
+            {
+              "name": "C08",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "C09",
+              "weight": 0.010753,
+              "value": 0.0
+            },
+            {
+              "name": "C10",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "E01",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "E02",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "E03",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "E04",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "E05",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "V01",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "V02",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "V03",
+              "weight": 0.010753,
+              "value": 0.0
+            },
+            {
+              "name": "V04",
+              "weight": 0.010753,
+              "value": 0.0
+            },
+            {
+              "name": "M01",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "S01",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "F01",
+              "weight": 0.053763,
+              "value": 0.0
+            },
+            {
+              "name": "F02",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "F03",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "F04",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "F05",
+              "weight": 0.010753,
+              "value": 0.0
+            },
+            {
+              "name": "K01",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "X01",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "X02",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "X03",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "X04",
+              "weight": 0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "N01",
+              "weight": -0.053763,
+              "value": 1.0
+            },
+            {
+              "name": "N02",
+              "weight": -0.053763,
+              "value": 0.0
+            },
+            {
+              "name": "N03",
+              "weight": -0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "N04",
+              "weight": -0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "N05",
+              "weight": -0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "N06",
+              "weight": -0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "N07",
+              "weight": -0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "N08",
+              "weight": -0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "N09",
+              "weight": -0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "N10",
+              "weight": -0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "N11",
+              "weight": -0.032258,
+              "value": 0.0
+            },
+            {
+              "name": "N12",
+              "weight": -0.032258,
+              "value": 1.0
+            },
+            {
+              "name": "N13",
+              "weight": -0.032258,
+              "value": 0.0
+            }
+          ]
+        }
+      }
+    ],
+    "score": 0.12546891428571427
+  }
+}

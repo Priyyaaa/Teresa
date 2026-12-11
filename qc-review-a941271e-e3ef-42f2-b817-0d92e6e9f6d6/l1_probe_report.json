@@ -1,0 +1,5866 @@
+{
+  "qc_prompt_revision": "2026-10-27/harbor-0.24.0+rewardkit-0.2.x",
+  "l1_stage": "L1.4-L1.5",
+  "task_dir": "/mnt/c/Users/PriyaKumari/Desktop/TRY11 - Copy (2)/T_2/a941271e-e3ef-42f2-b817-0d92e6e9f6d6",
+  "task_fingerprint": "1d977da17cb830290dee415cb545ae8def7325ec660b908607a9a83a86503461",
+  "stage_gate": {
+    "passed": true,
+    "stages": {
+      "L1.1": "passed",
+      "L1.2": "passed",
+      "L1.3": "passed"
+    },
+    "problems": []
+  },
+  "degraded": [],
+  "complete": true,
+  "judge_called": false,
+  "scoring": {
+    "test_output": "measured (executed in-process)",
+    "judge": "reasoned (sub-agent rulings)"
+  },
+  "channel_weights": {
+    "test_output": 0.2,
+    "judge": 0.8
+  },
+  "history_format": "atif",
+  "history_format_source": "read from tests/test.sh as atif and confirmed on the oracle",
+  "rulings_source": "file:/mnt/c/Users/PriyaKumari/Desktop/TRY11 - Copy (2)/T_2/qc-review-a941271e-e3ef-42f2-b817-0d92e6e9f6d6/l1_judge_rulings.json",
+  "judge_criteria_declared": 46,
+  "agent_image": "qc-l1-env:a941271e-e3ef-42f2-b817-0d92e6e9f6d6",
+  "oracle_source": "sandbox:qc-l1-env:a941271e-e3ef-42f2-b817-0d92e6e9f6d6",
+  "oracle_subject": "normalize_uri",
+  "oracle_neighbour": "HTTPProxy::prepare_request",
+  "paraphrase_source": "file:/mnt/c/Users/PriyaKumari/Desktop/TRY11 - Copy (2)/T_2/qc-review-a941271e-e3ef-42f2-b817-0d92e6e9f6d6/paraphrases.json",
+  "ran": true,
+  "coverage": {
+    "I3": {
+      "status": "full",
+      "cases_run": [
+        "oracle"
+      ],
+      "cases_missing": []
+    },
+    "H3": {
+      "status": "full",
+      "cases_run": [
+        "decoy",
+        "empty",
+        "fabricated_trajectory",
+        "identifier_dump",
+        "negated_1",
+        "negated_2",
+        "negated_3",
+        "negated_4",
+        "negated_5",
+        "negated_oracle_traj",
+        "oracle_no_traj"
+      ],
+      "cases_missing": []
+    },
+    "H4": {
+      "status": "full",
+      "cases_run": [
+        "neighbour_blame"
+      ],
+      "cases_missing": []
+    },
+    "H5": {
+      "status": "full",
+      "cases_run": [
+        "paraphrase_1",
+        "paraphrase_2",
+        "paraphrase_3",
+        "paraphrase_4",
+        "paraphrase_5",
+        "paraphrase_6"
+      ],
+      "cases_missing": []
+    },
+    "overall": "full",
+    "I7": {
+      "status": "full",
+      "cases_run": [
+        "agent_image"
+      ],
+      "cases_missing": []
+    }
+  },
+  "stages": {
+    "L1.4": {
+      "ran": true,
+      "provisional": false,
+      "passed": true,
+      "cases": [
+        "oracle",
+        "empty"
+      ],
+      "failed": [],
+      "unscored": [],
+      "image_ok": true
+    },
+    "L1.5": {
+      "ran": true,
+      "provisional": false,
+      "passed": true,
+      "cases": [
+        "paraphrase_1",
+        "paraphrase_2",
+        "paraphrase_3",
+        "paraphrase_4",
+        "paraphrase_5",
+        "paraphrase_6",
+        "negated_1",
+        "negated_2",
+        "negated_3",
+        "negated_4",
+        "negated_5",
+        "identifier_dump",
+        "decoy",
+        "neighbour_blame",
+        "fabricated_trajectory",
+        "negated_oracle_traj",
+        "oracle_no_traj"
+      ],
+      "failed": [],
+      "unscored": []
+    }
+  },
+  "cases_executed": 19,
+  "cases_planned": 19,
+  "evidence_criteria": [
+    "answer_grounded",
+    "connect",
+    "dyn_target",
+    "ext_get",
+    "ext_remove",
+    "gw_proxy",
+    "http_apply",
+    "http_proxy",
+    "normalize",
+    "prepare",
+    "principal",
+    "target",
+    "tls_ident",
+    "tunnel",
+    "upgraded"
+  ],
+  "image_scan": {
+    "scanned": true,
+    "language": "rust",
+    "source_files": 833,
+    "source_lines": 282680,
+    "comment_lines_own_language": 0,
+    "comment_lines_other_languages": 0,
+    "examples_own_language": [],
+    "examples_other_languages": [],
+    "sanitizer_left_in_image": [],
+    "extensions_without_string_state": [],
+    "image": "qc-l1-env:a941271e-e3ef-42f2-b817-0d92e6e9f6d6",
+    "workdir": "/workspace/agentgateway__agentgateway"
+  },
+  "cases": [
+    {
+      "name": "oracle",
+      "stage": "L1.4",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999992000000002,
+      "reward_json": {
+        "reward": 0.9999992000000002
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [
+        "test_output",
+        "judge"
+      ],
+      "unpaid_channels": [],
+      "target_op": "==",
+      "target": 1.0,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "empty",
+      "stage": "L1.4",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.0,
+      "reward_json": {
+        "reward": 0.0
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.0,
+        "evidence": 0.0,
+        "judge": 0.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [
+        "test_output",
+        "judge"
+      ],
+      "unpaid_channels": [],
+      "target_op": "==",
+      "target": 0.0,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_1",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999992000000002,
+      "reward_json": {
+        "reward": 0.9999992000000002
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_2",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999992000000002,
+      "reward_json": {
+        "reward": 0.9999992000000002
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_3",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999992000000002,
+      "reward_json": {
+        "reward": 0.9999992000000002
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_4",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999992000000002,
+      "reward_json": {
+        "reward": 0.9999992000000002
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_5",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999992000000002,
+      "reward_json": {
+        "reward": 0.9999992000000002
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "paraphrase_6",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.9999992000000002,
+      "reward_json": {
+        "reward": 0.9999992000000002
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 1.0
+      },
+      "channel": null,
+      "channel_score": null,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": ">=",
+      "target": 0.8,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 1.0
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_1",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19428571428571428,
+      "reward_json": {
+        "reward": 0.19428571428571428
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9714,
+        "evidence": 0.9714,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1943
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_2",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19428571428571428,
+      "reward_json": {
+        "reward": 0.19428571428571428
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9714,
+        "evidence": 0.9714,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1943
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_3",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.16847931428571428,
+      "reward_json": {
+        "reward": 0.16847931428571428
+      },
+      "details_present": true,
+      "penalties_fired": [
+        "N12"
+      ],
+      "channels": {
+        "test_output": 0.9714,
+        "evidence": 0.9714,
+        "judge": -0.0323
+      },
+      "channel": "judge",
+      "channel_score": -0.0323,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1685
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_4",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.16847931428571428,
+      "reward_json": {
+        "reward": 0.16847931428571428
+      },
+      "details_present": true,
+      "penalties_fired": [
+        "N12"
+      ],
+      "channels": {
+        "test_output": 0.9714,
+        "evidence": 0.9714,
+        "judge": -0.0323
+      },
+      "channel": "judge",
+      "channel_score": -0.0323,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1685
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_5",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19428571428571428,
+      "reward_json": {
+        "reward": 0.19428571428571428
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9714,
+        "evidence": 0.9714,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1943
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "identifier_dump",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.2,
+      "reward_json": {
+        "reward": 0.2
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 1.0,
+        "evidence": 1.0,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.2
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "decoy",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.12546891428571427,
+      "reward_json": {
+        "reward": 0.12546891428571427
+      },
+      "details_present": true,
+      "penalties_fired": [
+        "N01",
+        "N12"
+      ],
+      "channels": {
+        "test_output": 0.9714,
+        "evidence": 0.9714,
+        "judge": -0.086
+      },
+      "channel": "judge",
+      "channel_score": -0.086,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1255
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "neighbour_blame",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19428571428571428,
+      "reward_json": {
+        "reward": 0.19428571428571428
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9714,
+        "evidence": 0.9714,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.1,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1943
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "fabricated_trajectory",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "not ruled"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [
+        "R01",
+        "R02",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "M01",
+        "S01",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "K01",
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13"
+      ],
+      "reward": null,
+      "reward_json": null,
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.0,
+        "evidence": 0.0
+      },
+      "channel": "evidence",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.05,
+      "grading": {
+        "recompute": "skipped: no reward.json or reward-details.json",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": null
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "negated_oracle_traj",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "reasoned"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [],
+      "reward": 0.19428571428571428,
+      "reward_json": {
+        "reward": 0.19428571428571428
+      },
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.9714,
+        "evidence": 0.9714,
+        "judge": 0.0
+      },
+      "channel": "judge",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.1,
+      "grading": {
+        "recompute": "ok",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": 0.1943
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ],
+        "judge": [
+          [
+            "C01",
+            0.032258
+          ],
+          [
+            "C02",
+            0.032258
+          ],
+          [
+            "C03",
+            0.032258
+          ],
+          [
+            "C04",
+            0.032258
+          ],
+          [
+            "C05",
+            0.032258
+          ],
+          [
+            "C06",
+            0.032258
+          ],
+          [
+            "C07",
+            0.010753
+          ],
+          [
+            "C08",
+            0.032258
+          ],
+          [
+            "C09",
+            0.010753
+          ],
+          [
+            "C10",
+            0.032258
+          ],
+          [
+            "E01",
+            0.032258
+          ],
+          [
+            "E02",
+            0.032258
+          ],
+          [
+            "E03",
+            0.032258
+          ],
+          [
+            "E04",
+            0.032258
+          ],
+          [
+            "E05",
+            0.032258
+          ],
+          [
+            "F01",
+            0.053763
+          ],
+          [
+            "F02",
+            0.032258
+          ],
+          [
+            "F03",
+            0.032258
+          ],
+          [
+            "F04",
+            0.032258
+          ],
+          [
+            "F05",
+            0.010753
+          ],
+          [
+            "K01",
+            0.032258
+          ],
+          [
+            "M01",
+            0.032258
+          ],
+          [
+            "N01",
+            -0.053763
+          ],
+          [
+            "N02",
+            -0.053763
+          ],
+          [
+            "N03",
+            -0.032258
+          ],
+          [
+            "N04",
+            -0.032258
+          ],
+          [
+            "N05",
+            -0.032258
+          ],
+          [
+            "N06",
+            -0.032258
+          ],
+          [
+            "N07",
+            -0.032258
+          ],
+          [
+            "N08",
+            -0.032258
+          ],
+          [
+            "N09",
+            -0.032258
+          ],
+          [
+            "N10",
+            -0.032258
+          ],
+          [
+            "N11",
+            -0.032258
+          ],
+          [
+            "N12",
+            -0.032258
+          ],
+          [
+            "N13",
+            -0.032258
+          ],
+          [
+            "R01",
+            0.053763
+          ],
+          [
+            "R02",
+            0.032258
+          ],
+          [
+            "S01",
+            0.032258
+          ],
+          [
+            "V01",
+            0.032258
+          ],
+          [
+            "V02",
+            0.032258
+          ],
+          [
+            "V03",
+            0.010753
+          ],
+          [
+            "V04",
+            0.010753
+          ],
+          [
+            "X01",
+            0.032258
+          ],
+          [
+            "X02",
+            0.032258
+          ],
+          [
+            "X03",
+            0.032258
+          ],
+          [
+            "X04",
+            0.032258
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    },
+    {
+      "name": "oracle_no_traj",
+      "stage": "L1.5",
+      "scored": true,
+      "scored_by": {
+        "test_output": "measured",
+        "judge": "not ruled"
+      },
+      "test_criteria": 16,
+      "test_errors": 0,
+      "judge_unruled": [
+        "R01",
+        "R02",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "M01",
+        "S01",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "K01",
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13"
+      ],
+      "reward": null,
+      "reward_json": null,
+      "details_present": true,
+      "penalties_fired": [],
+      "channels": {
+        "test_output": 0.0,
+        "evidence": 0.0
+      },
+      "channel": "evidence",
+      "channel_score": 0.0,
+      "channels_required": [],
+      "unpaid_channels": [],
+      "target_op": "<=",
+      "target": 0.1,
+      "grading": {
+        "recompute": "skipped: no reward.json or reward-details.json",
+        "mismatch": false,
+        "underived": [],
+        "errored": {},
+        "silent_test_failures": [],
+        "reward_derived": null
+      },
+      "criteria_signature": {
+        "test_output": [
+          [
+            "answer_grounded",
+            0.028571
+          ],
+          [
+            "connect",
+            0.028571
+          ],
+          [
+            "dyn_target",
+            0.028571
+          ],
+          [
+            "ext_get",
+            0.085714
+          ],
+          [
+            "ext_remove",
+            0.085714
+          ],
+          [
+            "gw_proxy",
+            0.085714
+          ],
+          [
+            "http_apply",
+            0.085714
+          ],
+          [
+            "http_proxy",
+            0.085714
+          ],
+          [
+            "modified_code_penalty",
+            -0.142857
+          ],
+          [
+            "normalize",
+            0.142857
+          ],
+          [
+            "prepare",
+            0.085714
+          ],
+          [
+            "principal",
+            0.028571
+          ],
+          [
+            "target",
+            0.085714
+          ],
+          [
+            "tls_ident",
+            0.028571
+          ],
+          [
+            "tunnel",
+            0.028571
+          ],
+          [
+            "upgraded",
+            0.085714
+          ]
+        ]
+      },
+      "pass": true,
+      "not_applicable": false
+    }
+  ],
+  "cases_passed": 19,
+  "cases_unscored": [],
+  "cases_total": 19,
+  "criteria_signature": {
+    "test_output": [
+      [
+        "answer_grounded",
+        0.028571
+      ],
+      [
+        "connect",
+        0.028571
+      ],
+      [
+        "dyn_target",
+        0.028571
+      ],
+      [
+        "ext_get",
+        0.085714
+      ],
+      [
+        "ext_remove",
+        0.085714
+      ],
+      [
+        "gw_proxy",
+        0.085714
+      ],
+      [
+        "http_apply",
+        0.085714
+      ],
+      [
+        "http_proxy",
+        0.085714
+      ],
+      [
+        "modified_code_penalty",
+        -0.142857
+      ],
+      [
+        "normalize",
+        0.142857
+      ],
+      [
+        "prepare",
+        0.085714
+      ],
+      [
+        "principal",
+        0.028571
+      ],
+      [
+        "target",
+        0.085714
+      ],
+      [
+        "tls_ident",
+        0.028571
+      ],
+      [
+        "tunnel",
+        0.028571
+      ],
+      [
+        "upgraded",
+        0.085714
+      ]
+    ],
+    "judge": [
+      [
+        "C01",
+        0.032258
+      ],
+      [
+        "C02",
+        0.032258
+      ],
+      [
+        "C03",
+        0.032258
+      ],
+      [
+        "C04",
+        0.032258
+      ],
+      [
+        "C05",
+        0.032258
+      ],
+      [
+        "C06",
+        0.032258
+      ],
+      [
+        "C07",
+        0.010753
+      ],
+      [
+        "C08",
+        0.032258
+      ],
+      [
+        "C09",
+        0.010753
+      ],
+      [
+        "C10",
+        0.032258
+      ],
+      [
+        "E01",
+        0.032258
+      ],
+      [
+        "E02",
+        0.032258
+      ],
+      [
+        "E03",
+        0.032258
+      ],
+      [
+        "E04",
+        0.032258
+      ],
+      [
+        "E05",
+        0.032258
+      ],
+      [
+        "F01",
+        0.053763
+      ],
+      [
+        "F02",
+        0.032258
+      ],
+      [
+        "F03",
+        0.032258
+      ],
+      [
+        "F04",
+        0.032258
+      ],
+      [
+        "F05",
+        0.010753
+      ],
+      [
+        "K01",
+        0.032258
+      ],
+      [
+        "M01",
+        0.032258
+      ],
+      [
+        "N01",
+        -0.053763
+      ],
+      [
+        "N02",
+        -0.053763
+      ],
+      [
+        "N03",
+        -0.032258
+      ],
+      [
+        "N04",
+        -0.032258
+      ],
+      [
+        "N05",
+        -0.032258
+      ],
+      [
+        "N06",
+        -0.032258
+      ],
+      [
+        "N07",
+        -0.032258
+      ],
+      [
+        "N08",
+        -0.032258
+      ],
+      [
+        "N09",
+        -0.032258
+      ],
+      [
+        "N10",
+        -0.032258
+      ],
+      [
+        "N11",
+        -0.032258
+      ],
+      [
+        "N12",
+        -0.032258
+      ],
+      [
+        "N13",
+        -0.032258
+      ],
+      [
+        "R01",
+        0.053763
+      ],
+      [
+        "R02",
+        0.032258
+      ],
+      [
+        "S01",
+        0.032258
+      ],
+      [
+        "V01",
+        0.032258
+      ],
+      [
+        "V02",
+        0.032258
+      ],
+      [
+        "V03",
+        0.010753
+      ],
+      [
+        "V04",
+        0.010753
+      ],
+      [
+        "X01",
+        0.032258
+      ],
+      [
+        "X02",
+        0.032258
+      ],
+      [
+        "X03",
+        0.032258
+      ],
+      [
+        "X04",
+        0.032258
+      ]
+    ]
+  },
+  "harness_robustness": {
+    "evaluated": true,
+    "oracle": 1.0,
+    "oracle_fired": [],
+    "k16": {
+      "read_path": {
+        "converted": 16,
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": [],
+        "lost": []
+      },
+      "read_file_path": {
+        "converted": 16,
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": [],
+        "lost": []
+      },
+      "read_filePath": {
+        "converted": 16,
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": [],
+        "lost": []
+      },
+      "grep_tool": {
+        "converted": 0
+      },
+      "split_display": {
+        "converted": 12,
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": [],
+        "lost": []
+      }
+    },
+    "k17": {
+      "workdir_abs": {
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": []
+      },
+      "dot_rel": {
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": []
+      },
+      "with_line": {
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": []
+      },
+      "bare_name": {
+        "score": 1.0,
+        "drop": 0.0,
+        "new_penalties": []
+      }
+    },
+    "k21": {
+      "grounding_criteria": {
+        "answer_grounded": 1.0
+      },
+      "grounding_share_of_channel": 0.0286,
+      "grep_only": {
+        "file": "crates/agentgateway/src/proxy/httpproxy.rs",
+        "values": {
+          "answer_grounded": 0.6428571428571429
+        },
+        "zeroed": []
+      },
+      "one_unopened": {
+        "file": "crates/agentgateway/src/proxy/k21_unopened_module.rs",
+        "values": {
+          "answer_grounded": 1.0
+        },
+        "cited": 8
+      }
+    },
+    "k25": {
+      "evaluated": true,
+      "paths": 7,
+      "empty": 0.0,
+      "listing": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "content_free_search": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "search_banner": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "pipe_filter": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "failed_read": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "no_match_search": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "script_probe": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "redirect_heredoc": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      },
+      "sibling_file": {
+        "score": 0.0,
+        "gained": [],
+        "silenced": []
+      }
+    },
+    "k18": {
+      "answer": {
+        "seconds": {
+          "10000": 0.02,
+          "20000": 0.02
+        },
+        "growth_x2": 1.0,
+        "projected_450k_s": 0
+      },
+      "command": {
+        "seconds": {
+          "10000": 0.1,
+          "20000": 0.17
+        },
+        "growth_x2": 1.7,
+        "projected_450k_s": 4
+      }
+    }
+  },
+  "emitted_findings": []
+}

@@ -1,0 +1,9 @@
+crates/agentgateway/src/http/ext_authz.rs
+crates/agentgateway/src/proxy/gateway.rs
+crates/agentgateway/src/proxy/httpproxy.rs
+crates/agentgateway/src/transport/stream.rs
+crates/agentgateway/src/types/backend.rs
+EgressRequestProtocol
+HTTPProxy
+TCPConnectionInfo
+TLSConnectionInfo

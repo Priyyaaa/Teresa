@@ -1,0 +1,298 @@
+{
+  "certified_at": "2026-12-01T07:17:44+00:00",
+  "criteria_signature": {
+    "judge": [
+      [
+        "C01",
+        0.032258
+      ],
+      [
+        "C02",
+        0.032258
+      ],
+      [
+        "C03",
+        0.032258
+      ],
+      [
+        "C04",
+        0.032258
+      ],
+      [
+        "C05",
+        0.032258
+      ],
+      [
+        "C06",
+        0.032258
+      ],
+      [
+        "C07",
+        0.010753
+      ],
+      [
+        "C08",
+        0.032258
+      ],
+      [
+        "C09",
+        0.010753
+      ],
+      [
+        "C10",
+        0.032258
+      ],
+      [
+        "E01",
+        0.032258
+      ],
+      [
+        "E02",
+        0.032258
+      ],
+      [
+        "E03",
+        0.032258
+      ],
+      [
+        "E04",
+        0.032258
+      ],
+      [
+        "E05",
+        0.032258
+      ],
+      [
+        "F01",
+        0.053763
+      ],
+      [
+        "F02",
+        0.032258
+      ],
+      [
+        "F03",
+        0.032258
+      ],
+      [
+        "F04",
+        0.032258
+      ],
+      [
+        "F05",
+        0.010753
+      ],
+      [
+        "K01",
+        0.032258
+      ],
+      [
+        "M01",
+        0.032258
+      ],
+      [
+        "N01",
+        -0.053763
+      ],
+      [
+        "N02",
+        -0.053763
+      ],
+      [
+        "N03",
+        -0.032258
+      ],
+      [
+        "N04",
+        -0.032258
+      ],
+      [
+        "N05",
+        -0.032258
+      ],
+      [
+        "N06",
+        -0.032258
+      ],
+      [
+        "N07",
+        -0.032258
+      ],
+      [
+        "N08",
+        -0.032258
+      ],
+      [
+        "N09",
+        -0.032258
+      ],
+      [
+        "N10",
+        -0.032258
+      ],
+      [
+        "N11",
+        -0.032258
+      ],
+      [
+        "N12",
+        -0.032258
+      ],
+      [
+        "N13",
+        -0.032258
+      ],
+      [
+        "R01",
+        0.053763
+      ],
+      [
+        "R02",
+        0.032258
+      ],
+      [
+        "S01",
+        0.032258
+      ],
+      [
+        "V01",
+        0.032258
+      ],
+      [
+        "V02",
+        0.032258
+      ],
+      [
+        "V03",
+        0.010753
+      ],
+      [
+        "V04",
+        0.010753
+      ],
+      [
+        "X01",
+        0.032258
+      ],
+      [
+        "X02",
+        0.032258
+      ],
+      [
+        "X03",
+        0.032258
+      ],
+      [
+        "X04",
+        0.032258
+      ]
+    ],
+    "test_output": [
+      [
+        "answer_grounded",
+        0.028571
+      ],
+      [
+        "connect",
+        0.028571
+      ],
+      [
+        "dyn_target",
+        0.028571
+      ],
+      [
+        "ext_get",
+        0.085714
+      ],
+      [
+        "ext_remove",
+        0.085714
+      ],
+      [
+        "gw_proxy",
+        0.085714
+      ],
+      [
+        "http_apply",
+        0.085714
+      ],
+      [
+        "http_proxy",
+        0.085714
+      ],
+      [
+        "modified_code_penalty",
+        -0.142857
+      ],
+      [
+        "normalize",
+        0.142857
+      ],
+      [
+        "prepare",
+        0.085714
+      ],
+      [
+        "principal",
+        0.028571
+      ],
+      [
+        "target",
+        0.085714
+      ],
+      [
+        "tls_ident",
+        0.028571
+      ],
+      [
+        "tunnel",
+        0.028571
+      ],
+      [
+        "upgraded",
+        0.085714
+      ]
+    ]
+  },
+  "l1_blocked_by": [],
+  "l1_verdict": "READY_FOR_HARNESS",
+  "probe_coverage": "full",
+  "qc_prompt_revision": "2026-10-27/harbor-0.24.0+rewardkit-0.2.x",
+  "stages": {
+    "L1.1": "ran",
+    "L1.2": "ran",
+    "L1.3": "ran",
+    "L1.4-L1.5": "ran"
+  },
+  "task_dir": "/mnt/c/Users/PriyaKumari/Desktop/TRY11 - Copy (2)/T_2/a941271e-e3ef-42f2-b817-0d92e6e9f6d6",
+  "task_fingerprint": "1d977da17cb830290dee415cb545ae8def7325ec660b908607a9a83a86503461",
+  "task_fingerprint_detail": {
+    "digest": "1d977da17cb830290dee415cb545ae8def7325ec660b908607a9a83a86503461",
+    "files": {
+      "environment/Dockerfile": "982cd0f66c2797a9395efa3525be37981229de2eaad6b235c0174379f2be451f",
+      "environment/sanitize.py": "276802c42e0b31eda2edf40e96df50981ea71843cc994dfe7a9aab1119a23671",
+      "instruction.md": "198acd1b2ee55299c9748eed20b98a7d7ca7b7288d6e53e2d8c0b049634e1bdd",
+      "solution/answer.md": "2d30459c616ea6f0d73368ed728199cc3cc90c38e918a362f0392f338f7c4314",
+      "solution/solve.sh": "7176158942a99df65294b2679780f1c19899a4517ace2ef2741b48e5c206e5f2",
+      "task.toml": "ac358e55e55e44d86182ccbf0f43248be99cd395527600c065033255a427b9e9",
+      "tests/.dockerignore": "3c546bed4ca4d0eb365773b5f82cc6cb3ba7f96022a513789d90bc3da1d420ce",
+      "tests/Dockerfile": "7f11674a724009269197758edcd79a83261ecce6322b363c6087e2247206b64c",
+      "tests/judge.toml": "4b1bb0d3031492977a210622d98591c0fd3874ec4ab11bea2a23a7ea56d057ff",
+      "tests/reward.toml": "5a75d5b3e4fb27a1259e13d255a7cab252f922e5fdb06852e632327dfde095f1",
+      "tests/test.sh": "744768633fa5aee99936562b08ba9370d8eb04bcad02d2d4e9440a83651f80e1",
+      "tests/test_output.py": "63ff8830ffef76ae65a2126938f929e1bc78bbc106c12a06e67195656ee292ce"
+    },
+    "parts": {
+      "answer": "e3f62e39a35855b3660baa8f6901c3b0a713ca4b37b7428ba57ce2803e55d8c1",
+      "environment": "1fdb90fb8fd49b67267d7fc5532214cae12e3cdb3dc84065cc8f792a7ee25c8d",
+      "instruction": "35f82f6eae14b2e163836dd7b8213685a9cf3b041ba7805a4ca1e8ce61133ed0",
+      "manifest": "a383ccd388a05f1e4242002ef2d47fd851b84141d425fa2069c24ea4f0a04c2f",
+      "solution": "95822f731f05c66cc989884279bf1c8cc56eb36eadeeed98ec05bd787c7eb05c",
+      "tests": "5d5bfa217b9c6d284e4e17bfcdb8ae3b5cfc1f8e308440ff9ac138c551d0717f"
+    },
+    "semantic": {
+      "task.toml": "7986394bcb638736ff7414734549fd3523920091af1389bea5bb7a9de636f9f0"
+    }
+  },
+  "task_uuid": "a941271e-e3ef-42f2-b817-0d92e6e9f6d6"
+}
